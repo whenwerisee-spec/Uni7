@@ -253,50 +253,50 @@ export function classifyAndRegisterToken(params: {
   hasVerifiedMetadata: boolean;
 }) {
   const db = getDb();
+  const wallet = db.prepare('SELECT id, network FROM wallets WHERE id = ?').get(params.walletId) as { id: string; network: string } | undefined;
+  if (!wallet) throw new Error('Wallet not found');
+  const net = params.network.toLowerCase();
+  if (wallet.network !== net) throw new Error('Token network does not match wallet network');
+  if (!validateAddressForNetwork(params.contractAddress, net)) throw new Error('Token contract address format invalid for network');
   const sym = params.symbol.trim().toUpperCase();
-  const cleanName = params.name.trim();
-  const suspiciousPatterns = [/claim/i, /airdrop/i, /visit\s+/i, /http/i, /\.com/i, /\.io/i, /reward/i, /voucher/i];
-  const isSuspiciousName = suspiciousPatterns.some((rx) => rx.test(cleanName) || rx.test(sym));
-  const isZeroDecimals = params.decimals < 0 || params.decimals > 36;
-  const isSpam = !params.hasVerifiedMetadata || isSuspiciousName || isZeroDecimals ? 1 : 0;
-  const spamReason = !params.hasVerifiedMetadata
-    ? 'Unverified contract metadata'
-    : isSuspiciousName
-      ? 'Suspicious airdrop/URL pattern in token name'
-      : isZeroDecimals
-        ? 'Invalid token decimals'
-        : null;
+  const cleanName = params.name.trim().slice(0, 120);
+  if (!sym || !cleanName) throw new Error('Token symbol and name required');
+  if (!Number.isInteger(params.decimals) || params.decimals < 0 || params.decimals > 36) throw new Error('Token decimals must be between 0 and 36');
 
-  const canonicalId = `${params.walletId}:${params.network.toLowerCase()}:${params.contractAddress.toLowerCase()}`;
+  const suspiciousPatterns = [/claim/i, /airdrop/i, /visit\\s+/i, /http/i, /\\.com/i, /\\.io/i, /reward/i, /voucher/i];
+  const isSuspiciousName = suspiciousPatterns.some((rx) => rx.test(cleanName) || rx.test(sym));
+  const isSpam = 1; // User-supplied metadata is not independently verified.
+  const spamReason = isSuspiciousName ? 'Suspicious airdrop/URL pattern in token name' : 'Unverified token metadata; balance not observed from chain';
+  const canonicalId = `${params.walletId}:${net}:${params.contractAddress.toLowerCase()}`;
   const now = new Date().toISOString();
 
   db.prepare(`
     INSERT INTO assets (id, canonical_id, wallet_id, network, symbol, name, contract_address, decimals, balance_raw, balance_formatted, is_verified, is_spam, spam_reason, source, last_synced_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'token_discovery', ?)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, '0', '0', 0, ?, ?, 'manual_metadata_unverified', ?)
     ON CONFLICT(canonical_id) DO UPDATE SET
-      balance_formatted = excluded.balance_formatted,
-      is_verified = excluded.is_verified,
-      is_spam = excluded.is_spam,
+      symbol = excluded.symbol,
+      name = excluded.name,
+      decimals = excluded.decimals,
+      is_verified = 0,
+      is_spam = 1,
       spam_reason = excluded.spam_reason,
+      source = 'manual_metadata_unverified',
       last_synced_at = excluded.last_synced_at
   `).run(
     `ast-${crypto.randomUUID().slice(0, 10)}`,
     canonicalId,
-    params.walletId,
-    params.network.toLowerCase(),
+    wallet.id,
+    net,
     sym,
     cleanName,
     params.contractAddress,
     params.decimals,
-    params.balanceFormatted,
-    params.balanceFormatted,
-    params.hasVerifiedMetadata && !isSpam ? 1 : 0,
     isSpam,
     spamReason,
     now
   );
 
-  return { canonicalId, isSpam: Boolean(isSpam), spamReason };
+  return { canonicalId, isSpam: true, spamReason, balanceFormatted: '0', verified: false, source: 'manual_metadata_unverified' };
 }
 
 export async function estimateNetworkFee(networkId: string) {
