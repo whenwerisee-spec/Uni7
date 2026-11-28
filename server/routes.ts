@@ -32,6 +32,7 @@ import {
   redeemInternalDigitalCurrency,
 } from './services/analytics.ts';
 import { getAllPrices, refreshLivePrices, resolveRate } from './services/pricing.ts';
+import { importWatchOnlyWalletBackup } from './services/walletBackupImport.ts';
 import {
   checkNetworkHealth,
   classifyAndRegisterToken,
@@ -896,6 +897,15 @@ export function buildApiRouter() {
       res.json(out);
     } catch (err) {
       res.status(400).json({ error: err instanceof Error ? err.message : 'Wallet registration failed' });
+    }
+  });
+
+  router.post('/wallets/import-backup', (req: AuthenticatedRequest, res) => {
+    try {
+      const out = importWatchOnlyWalletBackup(req.body, req.principalId!);
+      res.status(200).json(out);
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : 'Wallet backup import failed' });
     }
   });
 
