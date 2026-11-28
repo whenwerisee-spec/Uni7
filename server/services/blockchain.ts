@@ -3,18 +3,69 @@ import { assertWritesAllowed, getDb } from '../db.ts';
 import { resolveServerSecret } from './secrets.ts';
 import { recordAudit } from './audit.ts';
 
+function decodeBase58(value: string): Buffer | null {
+  const alphabet = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  let n = 0n;
+  for (const ch of value) {
+    const digit = alphabet.indexOf(ch);
+    if (digit < 0) return null;
+    n = n * 58n + BigInt(digit);
+  }
+  let body = n === 0n ? Buffer.alloc(0) : Buffer.from(n.toString(16).padStart(n.toString(16).length % 2 ? n.toString(16).length + 1 : n.toString(16).length, '0'), 'hex');
+  const leading = value.match(/^1*/)?.[0].length ?? 0;
+  return Buffer.concat([Buffer.alloc(leading), body]);
+}
+
+function validBase58Check(value: string): boolean {
+  const decoded = decodeBase58(value);
+  if (!decoded || decoded.length < 5) return false;
+  const payload = decoded.subarray(0, -4);
+  const checksum = decoded.subarray(-4);
+  const hash = crypto.createHash('sha256').update(crypto.createHash('sha256').update(payload).digest()).digest();
+  return checksum.equals(hash.subarray(0, 4));
+}
+
+function bech32Polymod(values: number[]): number {
+  const generators = [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3];
+  let chk = 1;
+  for (const value of values) {
+    const top = chk >>> 25;
+    chk = ((chk & 0x1ffffff) << 5) ^ value;
+    for (let i = 0; i < 5; i++) if ((top >>> i) & 1) chk ^= generators[i];
+  }
+  return chk >>> 0;
+}
+
+function validBitcoinBech32(value: string): boolean {
+  if (value.length < 8 || value.length > 90 || (value !== value.toLowerCase() && value !== value.toUpperCase())) return false;
+  const clean = value.toLowerCase();
+  const pos = clean.lastIndexOf('1');
+  if (pos < 1 || pos + 7 > clean.length || clean.slice(0, pos) !== 'bc') return false;
+  const alphabet = 'qpzry9x8gf2tvdw0s3jn54khce6mua7l';
+  const data = [...clean.slice(pos + 1)].map((c) => alphabet.indexOf(c));
+  if (data.some((d) => d < 0)) return false;
+  const hrp = [3, 3, 0, ...[...clean.slice(0, pos)].map((c) => c.charCodeAt(0) >> 5), 0, ...[...clean.slice(0, pos)].map((c) => c.charCodeAt(0) & 31)];
+  const mod = bech32Polymod([...hrp, ...data]);
+  const payload = data.slice(0, -6);
+  if (!payload.length || payload[0] > 16) return false;
+  return (payload[0] === 0 ? mod === 1 : mod === 0x2bc830a3);
+}
+
 export function validateAddressForNetwork(address: string, network: string): boolean {
   const clean = address.trim();
   if (network === 'bitcoin') {
-    return /^(bc1[a-zA-HJ-NP-Z0-9]{25,59}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$/.test(clean);
+    if (clean.startsWith('bc1')) return validBitcoinBech32(clean);
+    if (/^[13][a-km-zA-HJ-NP-Z1-9]{25,34}$/.test(clean)) return validBase58Check(clean);
+    return false;
   }
   if (network === 'solana') {
-    return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(clean);
+    const decoded = decodeBase58(clean);
+    return Boolean(decoded && decoded.length === 32);
   }
   if (['ethereum', 'polygon', 'arbitrum', 'optimism', 'base'].includes(network)) {
     return /^0x[a-fA-F0-9]{40}$/.test(clean);
   }
-  return clean.length >= 16;
+  return false;
 }
 
 export function registerWallet(params: {
