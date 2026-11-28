@@ -371,6 +371,19 @@ export async function syncEvmTokenBalance(params: {
   const net = db.prepare('SELECT * FROM blockchain_networks WHERE id = ?').get(network) as { rpc_url_env: string; default_rpc_url: string } | undefined;
   if (!net) throw new Error('Network RPC configuration not found');
   const rpcUrl = resolveServerSecret(net.rpc_url_env) || net.default_rpc_url;
+  // Read decimals from the token contract; do not trust user-entered metadata for balance math.
+  const decimalsCall = await fetch(rpcUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'eth_call', params: [{ to: params.contractAddress, data: '0x313ce567' }, 'latest'] }),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!decimalsCall.ok) throw new Error(`RPC HTTP ${decimalsCall.status} while reading token decimals`);
+  const decimalsJson = await decimalsCall.json() as { result?: string; error?: { message?: string } };
+  if (!decimalsJson.result || !/^0x[0-9a-fA-F]{64}$/.test(decimalsJson.result)) throw new Error(decimalsJson.error?.message || 'Token contract returned invalid decimals');
+  const observedDecimals = Number(BigInt(decimalsJson.result));
+  if (!Number.isInteger(observedDecimals) || observedDecimals < 0 || observedDecimals > 36) throw new Error('On-chain token decimals out of supported range');
+
   const encodedWallet = wallet.address.toLowerCase().replace(/^0x/, '').padStart(64, '0');
   const data = `0x70a08231${encodedWallet}`;
   const response = await fetch(rpcUrl, {
@@ -383,7 +396,7 @@ export async function syncEvmTokenBalance(params: {
   const json = await response.json() as { result?: string; error?: { message?: string } };
   if (!json.result || !/^0x[0-9a-fA-F]+$/.test(json.result)) throw new Error(json.error?.message || 'RPC did not return a valid balanceOf result');
   const raw = BigInt(json.result).toString();
-  const decimals = params.decimals;
+  const decimals = observedDecimals;
   const whole = BigInt(raw) / 10n ** BigInt(decimals);
   const fractional = decimals ? (BigInt(raw) % 10n ** BigInt(decimals)).toString().padStart(decimals, '0').replace(/0+$/, '') : '';
   const formatted = fractional ? `${whole}.${fractional}` : whole.toString();
