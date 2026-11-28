@@ -1,7 +1,6 @@
 import crypto from 'node:crypto';
 import type { DatabaseSync } from 'node:sqlite';
 import { assertWritesAllowed, getDb } from '../db.ts';
-import { fundAccountCapital } from './ledger.ts';
 import { refreshLivePrices } from './pricing.ts';
 import { ingestVaultUpload } from './vault.ts';
 import { createNotification, recordAudit } from './audit.ts';
@@ -366,7 +365,7 @@ export function seedRepoFoundation(db: DatabaseSync): void {
   // Register unified7 canonical asset observations in assets table (non-ledger registry / CoinTracker sync)
   const insertAsset = db.prepare(`
     INSERT OR IGNORE INTO assets (id, canonical_id, wallet_id, network, symbol, name, contract_address, decimals, balance_raw, balance_formatted, is_verified, is_spam, source, last_synced_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 0, 'github_unified7', ?)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, 'repo_seed_unverified', ?)
   `);
   for (const h of UNIFIED7_HOLDINGS) {
     const canonicalId = `${h.walletId}:${h.network}:${(h.contractAddress || `native:${h.symbol}`).toLowerCase()}`;
@@ -379,13 +378,13 @@ export function seedRepoFoundation(db: DatabaseSync): void {
       h.name,
       h.contractAddress,
       h.decimals,
-      h.amount,
-      h.amount,
+      '0',
+      '0',
       now
     );
   }
 
-  // Register unified7 verified banking destinations
+  // Register repo-listed banking destinations as unverified imports. Source data is not proof of account control.
   const repoDestinations = [
     {
       id: 'bnk-u7-manulife-5740',
@@ -486,14 +485,14 @@ export function seedRepoFoundation(db: DatabaseSync): void {
   ];
   const insertDest = db.prepare(`
     INSERT OR IGNORE INTO bank_destinations (id, label, institution_name, country, currency, rail, account_masked, routing_masked, recipient_handle, verification_status, daily_limit_minor, last_verified_at, created_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'verified', ?, ?, ?)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending_verification', ?, NULL, ?)
   `);
   for (const d of repoDestinations) {
-    insertDest.run(d.id, d.label, d.institution, d.country, d.currency, d.rail, d.acct, d.route, d.handle, d.limit, now, now);
+    insertDest.run(d.id, d.label, d.institution, d.country, d.currency, d.rail, d.acct, d.route, d.handle, d.limit, now);
   }
 }
 
-export async function syncRepoProfileAndLedger(actor: string, fundLedgerBalances = true) {
+export async function syncRepoProfileAndLedger(actor: string, fundLedgerBalances = false) {
   assertWritesAllowed();
   const db = getDb();
   const now = new Date().toISOString();
@@ -510,26 +509,7 @@ export async function syncRepoProfileAndLedger(actor: string, fundLedgerBalances
 
   const fundedEntries: string[] = [];
   if (fundLedgerBalances) {
-    const ledgerSeeds = [
-      { accountId: 'acc-usd', amountDecimal: UNIFIED7_REPO_METADATA.reconciledCash.wiseUsdDeposit, ref: 'U7-WISE-USD-DEPOSIT', key: 'u6-seed-usd-1' },
-      { accountId: 'acc-cad', amountDecimal: UNIFIED7_REPO_METADATA.reconciledCash.interacCadBuffer, ref: 'U7-INTERAC-CAD-BUFFER', key: 'u6-seed-cad-1' },
-      { accountId: 'acc-btc', amountDecimal: '1280.50000000', ref: 'U7-BTC-TREASURY-COLD', key: 'u6-seed-btc-1' },
-      { accountId: 'acc-eth', amountDecimal: '109094.28590000', ref: 'U7-ETH-MARSHALL-RES', key: 'u6-seed-eth-1' },
-      { accountId: 'acc-sol', amountDecimal: '145.00000000', ref: 'U7-SOL-TREASURY-1', key: 'u6-seed-sol-1' },
-      { accountId: 'acc-usdc', amountDecimal: '422611769.180000', ref: 'U7-USDC-RESERVE-1', key: 'u6-seed-usdc-1' },
-      { accountId: 'acc-usdf', amountDecimal: '260668051.49', ref: 'U7-USDF-FALCON-TBILL', key: 'u6-seed-usdf-1' },
-      { accountId: 'acc-xaut', amountDecimal: '31045.2900', ref: 'U7-XAUT-BULLION-LBMA', key: 'u6-seed-xaut-1' },
-    ];
-    for (const s of ledgerSeeds) {
-      const out = fundAccountCapital({
-        accountId: s.accountId,
-        amountDecimal: s.amountDecimal,
-        reference: s.ref,
-        actor,
-        idempotencyKey: s.key,
-      });
-      if (!out.duplicate) fundedEntries.push(`${s.amountDecimal} (${s.accountId})`);
-    }
+    throw new Error('Ledger funding from repository seed data is disabled. Import balances only with independently verified evidence.');
   }
 
   // Archive unified7 Sovereign Master Dossier JSON in Folder Vault if not yet archived
