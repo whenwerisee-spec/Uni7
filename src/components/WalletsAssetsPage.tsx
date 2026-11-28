@@ -21,8 +21,7 @@ export const WalletsAssetsPage: React.FC<WalletsAssetsPageProps> = ({ onPortfoli
   const [tokenSymbol, setTokenSymbol] = useState('USDC');
   const [tokenName, setTokenName] = useState('USD Coin');
   const [tokenContract, setTokenContract] = useState('0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48');
-  const [tokenBalance, setTokenBalance] = useState('2500.00');
-  const [tokenVerified, setTokenVerified] = useState(true);
+  const [backupJson, setBackupJson] = useState('');
   const [feeMap, setFeeMap] = useState<Record<string, { unit: string; baseFee: string; estimatedStandardTransfer: string }>>({});
   const [lookupNetwork, setLookupNetwork] = useState('ethereum');
   const [lookupHash, setLookupHash] = useState('');
@@ -139,26 +138,46 @@ export const WalletsAssetsPage: React.FC<WalletsAssetsPageProps> = ({ onPortfoli
     e.preventDefault();
     setError(null);
     setMessage(null);
+    setBusyId('token-sync');
     try {
       const w = wallets.find((item) => item.id === tokenWalletId);
-      const res = await apiRequest<{ isSpam: boolean; spamReason: string | null }>('/assets/discover-token', {
+      const res = await apiRequest<{ balanceFormatted: string; balanceRaw: string; metadataVerified: boolean }>('/assets/sync-token-balance', {
         method: 'POST',
         body: JSON.stringify({
           walletId: tokenWalletId,
-          network: w?.network || 'ethereum',
+          contractAddress: tokenContract,
           symbol: tokenSymbol,
           name: tokenName,
-          contractAddress: tokenContract,
           decimals: 6,
-          balanceFormatted: tokenBalance,
-          hasVerifiedMetadata: tokenVerified,
         }),
       });
       await loadData();
       await onPortfolioChanged();
-      setMessage(res.isSpam ? `Quarantined suspicious token: ${res.spamReason}` : 'Verified token added to asset aggregation.');
+      setMessage(`Observed live ${res.balanceFormatted} ${tokenSymbol} on ${w?.network ?? 'network'} by read-only RPC. Metadata remains unverified.`);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Token classification failed');
+      setError(err instanceof Error ? err.message : 'Live token balance lookup failed');
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleImportBackup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setMessage(null);
+    setBusyId('backup-import');
+    try {
+      const parsed = JSON.parse(backupJson);
+      const res = await apiRequest<{ totals: { submitted: number; added: number; skipped: number; quarantined: number } }>('/wallets/import-backup', {
+        method: 'POST',
+        body: JSON.stringify(parsed),
+      });
+      await loadData();
+      setMessage(`Backup processed: ${res.totals.added} added watch-only, ${res.totals.skipped} skipped, ${res.totals.quarantined} quarantined of ${res.totals.submitted} entries. No signing keys imported.`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Backup import failed. Confirm valid JSON.');
+    } finally {
+      setBusyId(null);
     }
   };
 
@@ -186,6 +205,13 @@ export const WalletsAssetsPage: React.FC<WalletsAssetsPageProps> = ({ onPortfoli
           {error}
         </div>
       )}
+
+      <form onSubmit={handleImportBackup} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-3">
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Import Wallet Backup (Watch-Only)</h2>
+        <p className="text-xs text-slate-500 dark:text-slate-400">Paste backup JSON. No seed phrase/private keys/signing authorization are accepted. Existing wallet records are preserved; invalid/ambiguous entries are quarantined.</p>
+        <textarea value={backupJson} onChange={(e) => setBackupJson(e.target.value)} required rows={5} placeholder="Paste wallet backup JSON…" className="w-full px-3 py-2 text-xs font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg" />
+        <button type="submit" disabled={busyId === 'backup-import'} className="py-2 px-4 text-xs font-medium bg-teal-700 hover:bg-teal-800 text-white rounded-lg disabled:opacity-50">{busyId === 'backup-import' ? 'Importing…' : 'Import Watch-Only Addresses'}</button>
+      </form>
 
       {/* Registered Wallets + Register Form */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -409,16 +435,16 @@ export const WalletsAssetsPage: React.FC<WalletsAssetsPageProps> = ({ onPortfoli
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5">
           <div>
-            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Aggregated Assets & Spam Quarantine</h2>
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Observed Assets & Metadata Quarantine</h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Canonical IDs prevent double counting across providers. Unverified or airdrop-spam contracts are quarantined automatically.
+              Balances come from chain RPC observations. Token names/symbols are unverified labels; suspicious metadata is quarantined.
             </p>
           </div>
 
           <div className="divide-y divide-slate-100 dark:divide-slate-800">
             {verifiedAssets.length === 0 ? (
               <p className="text-xs text-slate-500 dark:text-slate-400 py-3">
-                No verified on-chain assets synchronized yet. Register a wallet and click Sync On-Chain.
+                No on-chain balances observed yet. Register a watch-only wallet and run a live sync.
               </p>
             ) : (
               verifiedAssets.map((a) => (
@@ -459,84 +485,22 @@ export const WalletsAssetsPage: React.FC<WalletsAssetsPageProps> = ({ onPortfoli
         </div>
 
         <form onSubmit={handleDiscoverToken} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-3">
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Token Verification Scanner</h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Ingest and classify a token contract observation against UNIFIED7 metadata and spam rules.
-          </p>
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Read-Only Token Balance Scanner</h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Queries ERC-20 balanceOf and decimals directly from the selected network RPC. User-provided balance values are never accepted. Token metadata remains unverified.</p>
           <div>
             <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">Wallet</label>
-            <select
-              value={tokenWalletId}
-              onChange={(e) => setTokenWalletId(e.target.value)}
-              required
-              className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg"
-            >
+            <select value={tokenWalletId} onChange={(e) => setTokenWalletId(e.target.value)} required className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg">
               {wallets.length === 0 && <option value="">Register a wallet first</option>}
-              {wallets.map((w) => (
-                <option key={w.id} value={w.id}>
-                  {w.label} ({w.network})
-                </option>
-              ))}
+              {wallets.map((w) => <option key={w.id} value={w.id}>{w.label} ({w.network})</option>)}
             </select>
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            <div>
-              <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">Symbol</label>
-              <input
-                type="text"
-                value={tokenSymbol}
-                onChange={(e) => setTokenSymbol(e.target.value)}
-                required
-                className="w-full px-2.5 py-1.5 text-xs font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg"
-              />
-            </div>
-            <div>
-              <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">Balance</label>
-              <input
-                type="text"
-                value={tokenBalance}
-                onChange={(e) => setTokenBalance(e.target.value)}
-                required
-                className="w-full px-2.5 py-1.5 text-xs font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg"
-              />
-            </div>
-          </div>
-          <div>
-            <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">Token Name</label>
-            <input
-              type="text"
-              value={tokenName}
-              onChange={(e) => setTokenName(e.target.value)}
-              required
-              className="w-full px-2.5 py-1.5 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg"
-            />
-          </div>
-          <div>
-            <label className="block text-xs text-slate-600 dark:text-slate-400 mb-1">Contract Address</label>
-            <input
-              type="text"
-              value={tokenContract}
-              onChange={(e) => setTokenContract(e.target.value)}
-              required
-              className="w-full px-2.5 py-1.5 text-xs font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg"
-            />
-          </div>
-          <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={tokenVerified}
-              onChange={(e) => setTokenVerified(e.target.checked)}
-            />
-            <span>Verified Contract Metadata</span>
-          </label>
-          <button
-            type="submit"
-            disabled={wallets.length === 0}
-            className="w-full py-2 px-4 text-xs font-medium border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 cursor-pointer"
-          >
-            Run Token Classification
+          <input type="text" value={tokenSymbol} onChange={(e) => setTokenSymbol(e.target.value)} placeholder="Symbol (label only)" required className="w-full px-2.5 py-1.5 text-xs font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg" />
+          <input type="text" value={tokenName} onChange={(e) => setTokenName(e.target.value)} placeholder="Token name (label only)" required className="w-full px-2.5 py-1.5 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg" />
+          <input type="text" value={tokenContract} onChange={(e) => setTokenContract(e.target.value)} placeholder="Contract address" required className="w-full px-2.5 py-1.5 text-xs font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg" />
+          <button type="submit" disabled={wallets.length === 0 || busyId === 'token-sync'} className="w-full py-2 px-4 text-xs font-medium border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 cursor-pointer">
+            {busyId === 'token-sync' ? 'Reading from RPC…' : 'Sync Live Token Balance'}
           </button>
-        </form>
+        </form>>
       </div>
     </div>
   );
