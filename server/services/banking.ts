@@ -110,7 +110,7 @@ export function addBankDestination(params: {
 
   db.prepare(`
     INSERT INTO bank_destinations (id, label, institution_name, country, currency, rail, account_masked, routing_masked, recipient_handle, verification_status, daily_limit_minor, last_verified_at, created_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'verified', ?, ?, ?)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending_verification', ?, NULL, ?)
   `).run(
     id,
     params.label.trim(),
@@ -128,7 +128,7 @@ export function addBankDestination(params: {
 
   recordAudit({
     actor: params.actor,
-    action: 'BANK_DESTINATION_VERIFIED',
+    action: 'BANK_DESTINATION_ADDED_PENDING_VERIFICATION',
     entityType: 'bank_destination',
     entityId: id,
     evidenceCategory: 'security_control',
@@ -170,10 +170,10 @@ async function attemptLiveProviderDispatch(params: {
         });
         if (res.ok) {
           return {
-            dispatchMode: 'live_wise_api',
-            partnerVerified: true,
+            dispatchMode: 'ledger_clearing_rail',
+            partnerVerified: false,
             partnerHttpStatus: res.status,
-            note: `Live Wise REST rail verified (HTTP ${res.status}) for ${params.providerRef}`,
+            note: `Wise credential/profile endpoint responded (HTTP ${res.status}); this was not a payout submission or settlement confirmation. Instruction remains in internal clearing workflow (${params.providerRef}).`,
           };
         }
         return {
@@ -203,10 +203,10 @@ async function attemptLiveProviderDispatch(params: {
         });
         if (res.ok) {
           return {
-            dispatchMode: 'live_stripe_api',
-            partnerVerified: true,
+            dispatchMode: 'ledger_clearing_rail',
+            partnerVerified: false,
             partnerHttpStatus: res.status,
-            note: `Live Stripe Treasury API verified (HTTP ${res.status}) for ${params.providerRef}`,
+            note: `Stripe balance endpoint responded (HTTP ${res.status}); this was not a payout submission or settlement confirmation. Instruction remains in internal clearing workflow (${params.providerRef}).`,
           };
         }
         return {
