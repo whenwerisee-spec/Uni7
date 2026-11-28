@@ -488,7 +488,7 @@ export function seedRepoFoundation(db: DatabaseSync): void {
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending_verification', ?, NULL, ?)
   `);
   for (const d of repoDestinations) {
-    insertDest.run(d.id, d.label, d.institution, d.country, d.currency, d.rail, d.acct, d.route, d.handle, d.limit, now, now);
+    insertDest.run(d.id, d.label, d.institution, d.country, d.currency, d.rail, d.acct, d.route, d.handle, d.limit, now);
   }
 }
 
