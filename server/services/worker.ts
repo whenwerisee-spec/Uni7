@@ -1,6 +1,5 @@
 import crypto from 'node:crypto';
 import { getDb, systemState } from '../db.ts';
-import { advanceWithdrawalStatus } from './banking.ts';
 import { verifyLedgerInvariants } from './ledger.ts';
 import { refreshLivePrices } from './pricing.ts';
 import { resolveServerSecret } from './secrets.ts';
@@ -59,22 +58,18 @@ export async function processDueJobs(): Promise<number> {
       let evidence = '';
 
       if (job.job_type === 'poll_withdrawal_settlement') {
-        const transferId = String(payload.transferId);
-        const step = String(payload.step || 'accepted');
-        if (step === 'accepted') {
-          advanceWithdrawalStatus(transferId, 'accepted', 'worker-reconciler', 'Provider acknowledged payment instruction');
-          enqueueJob({
-            jobType: 'poll_withdrawal_settlement',
-            source: 'worker-reconciler',
-            payload: { transferId, step: 'settled' },
-            idempotencyKey: `settle-step-${transferId}`,
-            delayMs: 3000,
-          });
-          evidence = `Advanced ${transferId} to accepted`;
-        } else if (step === 'settled') {
-          advanceWithdrawalStatus(transferId, 'settled', 'worker-reconciler', 'External bank settlement confirmed');
-          evidence = `Settled ${transferId}`;
-        }
+        // A timer is not a payment provider. Never infer acceptance or settlement
+        // from elapsed time; only a verified provider callback or reconciliation
+        // adapter with authenticated external evidence may advance a withdrawal.
+        const transferId = String(payload.transferId || 'unknown');
+        evidence = `No state change for ${transferId}: external provider confirmation adapter is not configured. Withdrawal remains awaiting independent reconciliation.`;
+        createNotification({
+          category: 'reconciliation',
+          severity: 'warning',
+          title: 'External Settlement Evidence Required',
+          message: evidence,
+          relatedId: transferId,
+        });
       } else if (job.job_type === 'refresh_prices') {
         const res = await refreshLivePrices();
         evidence = `Updated ${res.updated} price pairs`;
@@ -145,15 +140,15 @@ export function ingestWebhookEvent(params: {
   rawBody: string;
 }) {
   const db = getDb();
-  const secret = resolveServerSecret('WEBHOOK_SIGNING_SECRET') || 'unified7-local-webhook-secret';
+  const secret = resolveServerSecret('WEBHOOK_SIGNING_SECRET');
   const tsNum = Number(params.timestampHeader);
   const nowSec = Math.floor(Date.now() / 1000);
   const timestampValid = Number.isFinite(tsNum) && Math.abs(nowSec - tsNum) <= 300; // 5-minute replay window
 
-  const expectedSig = crypto.createHmac('sha256', secret).update(`${params.timestampHeader}.${params.rawBody}`).digest('hex');
   const providedClean = params.signatureHeader.replace(/^sha256=/i, '').trim();
   let signatureValid = false;
-  if (providedClean.length === expectedSig.length) {
+  if (secret && /^[a-f0-9]{64}$/i.test(providedClean)) {
+    const expectedSig = crypto.createHmac('sha256', secret).update(`${params.timestampHeader}.${params.rawBody}`).digest('hex');
     signatureValid = crypto.timingSafeEqual(Buffer.from(providedClean, 'hex'), Buffer.from(expectedSig, 'hex'));
   }
 
