@@ -351,6 +351,66 @@ export function classifyAndRegisterToken(params: {
   return { canonicalId, isSpam: true, spamReason, balanceFormatted: '0', verified: false, source: 'manual_metadata_unverified' };
 }
 
+export async function syncEvmTokenBalance(params: {
+  walletId: string;
+  contractAddress: string;
+  symbol: string;
+  name: string;
+  decimals: number;
+  actor: string;
+}) {
+  assertWritesAllowed();
+  const db = getDb();
+  const wallet = db.prepare('SELECT * FROM wallets WHERE id = ?').get(params.walletId) as { id: string; address: string; network: string } | undefined;
+  if (!wallet) throw new Error('Wallet not found');
+  const network = wallet.network.toLowerCase();
+  if (!['ethereum', 'base', 'arbitrum', 'optimism', 'polygon'].includes(network)) throw new Error('ERC-20 sync only supports EVM networks');
+  if (!validateAddressForNetwork(params.contractAddress, network)) throw new Error('Token contract address invalid');
+  if (!Number.isInteger(params.decimals) || params.decimals < 0 || params.decimals > 36) throw new Error('Token decimals must be 0–36');
+
+  const net = db.prepare('SELECT * FROM blockchain_networks WHERE id = ?').get(network) as { rpc_url_env: string; default_rpc_url: string } | undefined;
+  if (!net) throw new Error('Network RPC configuration not found');
+  const rpcUrl = resolveServerSecret(net.rpc_url_env) || net.default_rpc_url;
+  const encodedWallet = wallet.address.toLowerCase().replace(/^0x/, '').padStart(64, '0');
+  const data = `0x70a08231${encodedWallet}`;
+  const response = await fetch(rpcUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to: params.contractAddress, data }, 'latest'] }),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new Error(`RPC HTTP ${response.status}`);
+  const json = await response.json() as { result?: string; error?: { message?: string } };
+  if (!json.result || !/^0x[0-9a-fA-F]+$/.test(json.result)) throw new Error(json.error?.message || 'RPC did not return a valid balanceOf result');
+  const raw = BigInt(json.result).toString();
+  const decimals = params.decimals;
+  const whole = BigInt(raw) / 10n ** BigInt(decimals);
+  const fractional = decimals ? (BigInt(raw) % 10n ** BigInt(decimals)).toString().padStart(decimals, '0').replace(/0+$/, '') : '';
+  const formatted = fractional ? `${whole}.${fractional}` : whole.toString();
+  const now = new Date().toISOString();
+  const canonicalId = `${wallet.id}:${network}:${params.contractAddress.toLowerCase()}`;
+
+  db.prepare(`
+    INSERT INTO assets (id, canonical_id, wallet_id, network, symbol, name, contract_address, decimals, balance_raw, balance_formatted, is_verified, is_spam, spam_reason, source, last_synced_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, 'Token metadata not independently verified', 'rpc_erc20_balance', ?)
+    ON CONFLICT(canonical_id) DO UPDATE SET
+      balance_raw = excluded.balance_raw,
+      balance_formatted = excluded.balance_formatted,
+      source = 'rpc_erc20_balance',
+      last_synced_at = excluded.last_synced_at
+  `).run(`ast-${crypto.randomUUID().slice(0, 10)}`, canonicalId, wallet.id, network, params.symbol.trim().toUpperCase(), params.name.trim().slice(0, 120), params.contractAddress, decimals, raw, formatted, now);
+
+  recordAudit({
+    actor: params.actor,
+    action: 'ERC20_BALANCE_OBSERVED',
+    entityType: 'asset',
+    entityId: canonicalId,
+    evidenceCategory: 'blockchain_observation',
+    detail: { network, contractAddress: params.contractAddress, balanceRaw: raw, decimals, observedAt: now, source: 'rpc_eth_call_balanceOf' },
+  });
+  return { walletId: wallet.id, network, contractAddress: params.contractAddress, symbol: params.symbol, balanceRaw: raw, balanceFormatted: formatted, observedAt: now, source: 'rpc_eth_call_balanceOf', metadataVerified: false };
+}
+
 export async function estimateNetworkFee(networkId: string) {
   const db = getDb();
   const net = db.prepare('SELECT * FROM blockchain_networks WHERE id = ?').get(networkId) as {
