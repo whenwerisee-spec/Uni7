@@ -40,6 +40,7 @@ import {
   lookupTransactionOnChain,
   registerWallet,
   syncWalletAssets,
+  syncEvmTokenBalance,
 } from './services/blockchain.ts';
 import {
   cancelStagedOrder,
@@ -943,6 +944,18 @@ export function buildApiRouter() {
       res.json(out);
     } catch (err) {
       res.status(400).json({ error: err instanceof Error ? err.message : 'Transaction lookup failed' });
+    }
+  });
+
+  router.post('/assets/sync-token-balance', (req: AuthenticatedRequest, res) => {
+    try {
+      const out = syncEvmTokenBalance({
+        ...(req.body as { walletId: string; contractAddress: string; symbol: string; name: string; decimals: number }),
+        actor: req.principalId!,
+      });
+      res.json(out);
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : 'Live token balance sync failed' });
     }
   });
 
