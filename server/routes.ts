@@ -517,6 +517,11 @@ export function buildApiRouter() {
 
   router.post('/auth/mfa/enable', (req: AuthenticatedRequest, res) => {
     try {
+      const { authorizationSecret } = req.body as { authorizationSecret?: string };
+      if (!verifyHighImpactAuthorization(req.principalId!, authorizationSecret)) {
+        res.status(403).json({ error: 'Re-authenticate with the Principal password or current MFA code before enabling or rotating MFA.' });
+        return;
+      }
       const out = enableOrRotateMfa(req.principalId!, req.principalId!);
       res.json(out);
     } catch (err) {
@@ -1104,6 +1109,17 @@ export function buildApiRouter() {
         nextStatus: 'accepted' | 'processing' | 'completed_by_provider' | 'settled' | 'failed';
         note?: string;
       };
+      if (nextStatus === 'settled' || nextStatus === 'failed' || nextStatus === 'completed_by_provider') {
+        res.status(403).json({
+          error: 'Provider-confirmed settlement or failure cannot be asserted through the manual status endpoint. Use an authenticated provider event and independent reconciliation evidence.',
+        });
+        return;
+      }
+      const { authorizationSecret } = req.body as { authorizationSecret?: string };
+      if (!verifyHighImpactAuthorization(req.principalId!, authorizationSecret)) {
+        res.status(403).json({ error: 'Explicit Principal password or MFA verification required to change withdrawal status.' });
+        return;
+      }
       const out = advanceWithdrawalStatus(String(req.params.id), nextStatus, req.principalId!, note);
       res.json(out);
     } catch (err) {
