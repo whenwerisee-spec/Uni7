@@ -1601,7 +1601,7 @@ export function buildApiRouter() {
   router.post('/repo-profile/sync', async (req: AuthenticatedRequest, res) => {
     try {
       const { fundLedgerBalances } = (req.body || {}) as { fundLedgerBalances?: boolean };
-      const out = await syncRepoProfileAndLedger(req.principalId!, fundLedgerBalances !== false);
+      const out = await syncRepoProfileAndLedger(req.principalId!, fundLedgerBalances === true);
       res.json({ ...out, dossier: getRepoSovereignDossier() });
     } catch (err) {
       res.status(400).json({ error: err instanceof Error ? err.message : 'Repo profile synchronization failed' });
