@@ -435,16 +435,16 @@ export const WalletsAssetsPage: React.FC<WalletsAssetsPageProps> = ({ onPortfoli
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5">
           <div>
-            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Aggregated Assets & Spam Quarantine</h2>
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Observed Assets & Metadata Quarantine</h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Canonical IDs prevent double counting across providers. Unverified or airdrop-spam contracts are quarantined automatically.
+              Balances come from chain RPC observations. Token names/symbols are unverified labels; suspicious metadata is quarantined.
             </p>
           </div>
 
           <div className="divide-y divide-slate-100 dark:divide-slate-800">
             {verifiedAssets.length === 0 ? (
               <p className="text-xs text-slate-500 dark:text-slate-400 py-3">
-                No verified on-chain assets synchronized yet. Register a wallet and click Sync On-Chain.
+                No on-chain balances observed yet. Register a watch-only wallet and run a live sync.
               </p>
             ) : (
               verifiedAssets.map((a) => (
