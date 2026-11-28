@@ -44,7 +44,8 @@ function validBitcoinBech32(value: string): boolean {
   const alphabet = 'qpzry9x8gf2tvdw0s3jn54khce6mua7l';
   const data = [...clean.slice(pos + 1)].map((c) => alphabet.indexOf(c));
   if (data.some((d) => d < 0)) return false;
-  const hrpChars = [...clean.slice(0, pos)];\n  const hrp = [...hrpChars.map((c) => c.charCodeAt(0) >> 5), 0, ...hrpChars.map((c) => c.charCodeAt(0) & 31)];
+  const hrpChars = [...clean.slice(0, pos)];
+  const hrp = [...hrpChars.map((c) => c.charCodeAt(0) >> 5), 0, ...hrpChars.map((c) => c.charCodeAt(0) & 31)];
   const mod = bech32Polymod([...hrp, ...data]);
   const payload = data.slice(0, -6);
   if (!payload.length || payload[0] > 16) return false;
