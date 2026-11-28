@@ -947,9 +947,9 @@ export function buildApiRouter() {
     }
   });
 
-  router.post('/assets/sync-token-balance', (req: AuthenticatedRequest, res) => {
+  router.post('/assets/sync-token-balance', async (req: AuthenticatedRequest, res) => {
     try {
-      const out = syncEvmTokenBalance({
+      const out = await syncEvmTokenBalance({
         ...(req.body as { walletId: string; contractAddress: string; symbol: string; name: string; decimals: number }),
         actor: req.principalId!,
       });
