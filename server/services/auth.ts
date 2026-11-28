@@ -160,11 +160,13 @@ export function claimPrincipalAccount(params: {
   }
 
   const now = new Date().toISOString();
-  db.prepare(`
+  // Claim the uninitialized principal row atomically. The earlier status
+  // check is useful for UX, but is not sufficient against concurrent requests.
+  const claimResult = db.prepare(`
     UPDATE principal_config
     SET display_name = ?, email = ?, password_hash = ?, password_salt = ?,
         mfa_secret_enc = ?, mfa_enabled = ?, updated_at = ?
-    WHERE id = 'principal-1'
+    WHERE id = 'principal-1' AND password_hash IS NULL
   `).run(
     params.displayName?.trim() || 'Sovereign Principal',
     params.email?.trim() || 'whenwerisee@gmail.com',
@@ -174,6 +176,9 @@ export function claimPrincipalAccount(params: {
     params.enableMfa ? 1 : 0,
     now
   );
+  if (Number(claimResult.changes) !== 1) {
+    throw new Error('Principal credentials were claimed by another request. Please sign in.');
+  }
 
   const session = issueSession('principal-1', true, params.ip, params.userAgent);
   logAccess('PRINCIPAL_CLAIM', 'success', params.ip, 'Initial principal account claimed');
