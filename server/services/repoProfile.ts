@@ -331,6 +331,10 @@ export const UNIFIED7_DEEDS_AND_REPORTS = [
 }));
 
 export function seedRepoFoundation(db: DatabaseSync): void {
+  // Repository profile data is untrusted historical metadata, not evidence of ownership.
+  // Never import it into the live database unless an operator explicitly enables this gate.
+  if (process.env.UNIFIED7_REPO_PROFILE_IMPORT !== 'enabled') return;
+
   const now = new Date().toISOString();
 
   // Keep principal display name aligned with unified7
@@ -494,6 +498,12 @@ export function seedRepoFoundation(db: DatabaseSync): void {
 
 export async function syncRepoProfileAndLedger(actor: string, fundLedgerBalances = false) {
   assertWritesAllowed();
+  if (process.env.UNIFIED7_REPO_PROFILE_IMPORT !== 'enabled') {
+    throw new Error('Repository profile import is disabled. Set UNIFIED7_REPO_PROFILE_IMPORT=enabled only after reviewing and independently verifying every imported record.');
+  }
+  if (fundLedgerBalances) {
+    throw new Error('Repository seed values cannot fund ledger balances. Use independently verified deposit/reconciliation workflows.');
+  }
   const db = getDb();
   const now = new Date().toISOString();
 
