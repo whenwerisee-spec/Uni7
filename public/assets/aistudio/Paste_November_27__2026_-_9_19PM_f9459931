@@ -1,0 +1,2607 @@
+### UNIFIED7
+
+### SOVEREIGN WEALTH & UNIFIED FINANCE HUB
+
+### Complete Master System Blueprint
+
+Five-volume technical and financial system specification · Version 1.0 · November 28, 2026
+
+Document purpose: This is the consolidated master specification for your private UNIFIED7 financial and technology ecosystem. It brings together the five planned books into one continuous document that you can copy and preserve.
+
+The specification describes what the complete application is intended to do, how its components interact, what technology it requires, how financial workflows operate from beginning to end, and what must be verified before a feature can be called production-ready.
+
+![Agentic Systems Are Colliding with Regulated, 24x7 Markets: Why Evals + Governance Become the New Architecture | The Art of CTO](https://images.openai.com/static-rsc-4/LN6O5ppaV6pTRTcwNmgLcxirp82R22qEAZ71SMOQ9kUCkiqYmlDDbnf7VO9Ks5QyRTvOYSvClgZNGOJlVkRyo1tqfrIy71OShc1-RJdvw39bSrtfaCdPhsnMDvDqZziy7UUNjo_WAk6baR_EVNtZ6Ad07KurFzsDhwRxfqQr8uJ9oZxTC3lY1m1Erjw0m1tl?purpose=fullsize)
+
+### MASTER CONTENTS
+
+VOLUME 1 — OWNERSHIP, SOVEREIGNTY & INFRASTRUCTURE
+
+* Mission and ownership
+
+* UNIFIED7 identity and proprietary technology
+
+* Data ownership and storage
+
+* Networking and internal services
+
+* Rendering and application runtime
+
+* Compute and background processing
+
+* Deployment and release engineering
+
+* Monitoring, backup and disaster recovery
+
+VOLUME 2 — ACCOUNTS, WALLETS & DIGITAL ASSETS
+
+* Universal account system
+
+* Multi-currency financial accounts
+
+* Internal digital currency
+
+* Wallet registry and authorization
+
+* Blockchain network engine
+
+* Token discovery and asset aggregation
+
+* Live pricing and valuation
+
+* Portfolio and wealth management
+
+VOLUME 3 — TRADING, EXCHANGE & FINANCIAL ENGINE
+
+* Unified trading interface
+
+* Buying cryptocurrency
+
+* Selling cryptocurrency
+
+* Crypto-to-crypto exchanges
+
+* Crypto-to-fiat conversions
+
+* Foreign exchange
+
+* Liquidity and transaction routing
+
+* Financial ledger and accounting
+
+* Fees, limits and execution protection
+
+VOLUME 4 — BANKING, CASH-OUT & AUTOMATION
+
+* Banking control center
+
+* Canadian payment routes
+
+* US and international banking
+
+* Cash-out and withdrawals
+
+* Provider adapter framework
+
+* Webhooks and event processing
+
+* Background automation
+
+* Notifications and statements
+
+VOLUME 5 — SECURITY, PRIVACY & PRODUCTION OPERATIONS
+
+* Principal control and authentication
+
+* Secrets Manager
+
+* Privacy and data governance
+
+* Wallet and transaction safety
+
+* Audit and financial evidence
+
+* Complete start-to-finish workflows
+
+* Testing and production readiness
+
+* Operations dashboards and runbooks
+
+* Acceptance checklist and glossary
+
+### VOLUME 1
+
+### OWNERSHIP, SOVEREIGNTY & INFRASTRUCTURE
+
+![Anthropic Aktie: 1,8-Milliarden-Vertrag mit Akamai](https://images.openai.com/static-rsc-4/VMUcujpRD7eRTumTOjDByWrtj4e7GFGjpRHdMEcCxh3M8A90rPCulDTCQtmlalQ58PeJ-tcsD197Uv8NDfDTQkhGGObQnotwuUPDDEK8rZgNfXF3A0C5Pv51WGjHQmU0pk8X0zJVOtauEFwS4eTm2My84_kiqpkr8yMotCgBizh7ysxWtiInpSptriS-NlQ4?purpose=fullsize)
+
+### 1\. Mission and ownership
+
+UNIFIED7 is your private financial and technology operating system.
+
+Its purpose is to consolidate your own financial accounts, digital assets, cryptocurrency wallets, trading, exchanges, currency conversions, banking workflows, data and infrastructure into one integrated environment.
+
+It is designed for your own personal financial operations, not as a public exchange, customer bank or third-party financial platform.
+
+The principal design requirement is that you control the application, its software, internal rules, data, policies, privacy settings, account records and user experience.
+
+The system should have its own identity, its own internal services and its own operating architecture.
+
+### 1.1 Core ownership principles
+
+UNIFIED7 should control:
+
+* Its source code and software modules.
+
+* Its application design and user experience.
+
+* Its internal financial account system.
+
+* Its financial ledger and accounting rules.
+
+* Its database schemas and data models.
+
+* Its internal APIs and service interfaces.
+
+* Its networking configurations.
+
+* Its application rendering.
+
+* Its deployment pipeline.
+
+* Its background processing.
+
+* Its administrative controls.
+
+* Its security and privacy policies.
+
+* Its audit and reporting systems.
+
+* Its operational procedures.
+
+External providers may supply specialized infrastructure or services, such as hosting hardware, internet connectivity, blockchain access, liquidity, custody or banking settlement. Those dependencies should be integrated into UNIFIED7 rather than confused with ownership of the underlying provider's systems.
+
+### 1.2 The fundamental objective
+
+The finished application should provide one place where you can:
+
+* View all your supported financial accounts.
+
+* Hold multiple currencies.
+
+* See all your connected digital assets.
+
+* Monitor wallets and blockchain networks.
+
+* Buy and sell supported cryptocurrency.
+
+* Exchange one cryptocurrency for another.
+
+* Convert cryptocurrency into fiat currency.
+
+* Hold the proceeds in your own currency accounts.
+
+* Convert between supported fiat currencies.
+
+* Withdraw available funds to your own verified bank accounts.
+
+* Review every financial transaction.
+
+* Control your data, security and application settings.
+
+### 2\. UNIFIED7 identity and proprietary technology
+
+![Branding Banking Platform by Isabella Popescu for QClay on Dribbble](https://images.openai.com/static-rsc-4/7v0XOXe87SdfGodNM7TKEyCMwGeyTelWU_aKhDAvyO3knwOevFiiX-p_ZmCunkjISRs1CFgY9zPGHIkVPT7nVPNdPbTl40jaI8IuEBgKEOX3wrs95ttloK18apzmuyYj_-7jHuUsSdyOm0ZUm_ItuNTi471B3c5SaVRE1Vu0Bl6WZ9kRlSQkMfn_aq1IldIh?purpose=fullsize)
+
+Every internal feature should carry the UNIFIED7 identity.
+
+This includes:
+
+* Account screens.
+
+* Wallet interfaces.
+
+* Trading screens.
+
+* Exchange interfaces.
+
+* Conversion workflows.
+
+* Banking screens.
+
+* Cash-out workflows.
+
+* Receipts.
+
+* Statements.
+
+* Notifications.
+
+* Administrative tools.
+
+* APIs.
+
+* Internal service names.
+
+* Technical documentation.
+
+* Audit reports.
+
+* Deployment dashboards.
+
+The user experience should remain consistent from beginning to end.
+
+For example, you should be able to initiate a crypto sale, select a CAD account, review the quote, authorize the sale, see the resulting balance and later initiate a bank withdrawal without being forced to operate several unrelated interfaces.
+
+### 2.1 Proprietary software versus external execution
+
+The following distinction is essential:
+
+| Component            | UNIFIED7 role                              |
+| -------------------- | ------------------------------------------ |
+| Trading interface    | Proprietary application                    |
+| Account management   | Proprietary application                    |
+| Internal ledger      | Proprietary application                    |
+| Conversion workflow  | Proprietary orchestration                  |
+| Financial reporting  | Proprietary application                    |
+| Provider adapter     | Proprietary integration layer              |
+| Banking settlement   | External bank or supported rail            |
+| Blockchain consensus | External blockchain network                |
+| Market liquidity     | Supported execution counterparty           |
+| Hosting hardware     | Depends on actual infrastructure ownership |
+
+The application can own its entire internal experience without misrepresenting the legal identity of external banks or payment networks.
+
+### 3\. Data ownership and storage
+
+![数字世界的“金库守卫”：核心系统数据库如何守护你的每一分钱 – 数据库平替用金仓](https://images.openai.com/static-rsc-4/x0TmQ9ywLXMHk1pB5X6T7eVoYj75dLRZCFl4WIzI7dMUCH6pWSCi1ie36v1tbpGm5dvuEqpdmQ_p1Gd0YCkK4ztgcC4zcCT6bgAaFtnfAs7D_oRQO8Y4aIcUL90Ye8RTABnGR3WKMGcd_ZmJ-UrlSylv2HRQoLZA0Lc9D8zoAXlprBjbIZKA7Idzwid5n4QU?purpose=fullsize)
+
+Storage is one of the most important foundations of UNIFIED7.
+
+The system must preserve its financial records, wallet registrations, account balances, transaction histories and application configuration.
+
+### 3.1 Data categories
+
+The database architecture should account for:
+
+| Data category     | Information stored                         |
+| ----------------- | ------------------------------------------ |
+| Principal profile | Application identity and settings          |
+| Accounts          | Currency accounts and identifiers          |
+| Ledger            | Financial postings and transaction history |
+| Wallets           | Registered blockchain addresses            |
+| Assets            | Token metadata and balances                |
+| Prices            | Market observations and timestamps         |
+| Trades            | Quotes, orders and executions              |
+| Banking           | Verified bank destination metadata         |
+| Transfers         | Deposit and withdrawal records             |
+| Providers         | Integration metadata and references        |
+| Webhooks          | Provider event records                     |
+| Audit             | Security and financial activity            |
+| Jobs              | Persistent background work                 |
+| Recovery          | Backup and recovery manifests              |
+
+### 3.2 Authoritative data
+
+Each financial data category must have a clearly identified authoritative source.
+
+For example:
+
+* The internal ledger is authoritative for UNIFIED7's recorded account postings.
+
+* Blockchain observations establish what an address is publicly observed to hold.
+
+* Provider records establish the status reported by the relevant provider.
+
+* Bank statements or other reliable external evidence establish external banking activity.
+
+These records must be reconciled rather than treated as interchangeable.
+
+### 3.3 Persistence
+
+Financial data must survive:
+
+* Application restarts.
+
+* Worker restarts.
+
+* Redeployments.
+
+* Hosting interruptions.
+
+* Temporary provider outages.
+
+* Network failures.
+
+A successful financial transaction must not be reported if its required database writes failed.
+
+### 3.4 Recovery protection
+
+The application must never silently replace an unreadable financial database with a fresh empty database.
+
+The correct recovery process is:
+
+* Detect the integrity problem.
+
+* Stop affected financial writes.
+
+* Preserve the original database.
+
+* Record the error.
+
+* Identify a verified backup.
+
+* Restore in a controlled process.
+
+* Reconcile restored records.
+
+* Confirm balances and transaction integrity.
+
+* Resume operations only after verification.
+
+Existing production data must be protected during every infrastructure change.
+
+### 4\. Networking and internal services
+
+![Enterprise Data Center Network Architecture: Topology Breakdown | Pravin Almaji posted on the topic | LinkedIn](https://images.openai.com/static-rsc-4/TAJGTaE374Zlcc90k0CtmidjeyicU9tFtutQ966jrTDNZXq6ALPftsAOa6TGEIlO6089HEkfXVp6OufBYJiLzxI6lixNQBQpbnlG_yRYHq3eAC822rjDuljCHFMbbwxp7QtSTin1jgfNAxMVJlLP3MMVFQ5aF7BDuf_bbWA77wfdDE8C1VYBRWoCwGfP9rWs?purpose=fullsize)
+
+UNIFIED7 should have a defined internal networking architecture.
+
+This should include:
+
+* Secure service communication.
+
+* Internal routing.
+
+* API gateway.
+
+* Authentication between services.
+
+* TLS connections.
+
+* Rate limiting.
+
+* Request validation.
+
+* Network health checks.
+
+* Provider connectivity monitoring.
+
+* Webhook endpoints.
+
+* Request tracing.
+
+### 4.1 Internal API gateway
+
+The gateway should control access to the application's services.
+
+Its responsibilities include:
+
+* Authenticate incoming requests.
+
+* Check permissions.
+
+* Validate request structure.
+
+* Apply rate limits.
+
+* Route to the correct service.
+
+* Record security-relevant events.
+
+* Return normalized responses.
+
+Sensitive credentials must remain on the backend.
+
+### 4.2 Service architecture
+
+The system should have distinct services for:
+
+* Accounts.
+
+* Ledger.
+
+* Wallets.
+
+* Blockchain networks.
+
+* Asset discovery.
+
+* Price feeds.
+
+* Trading.
+
+* Conversion.
+
+* Banking.
+
+* Provider integration.
+
+* Secrets.
+
+* Notifications.
+
+* Audit.
+
+* Monitoring.
+
+Each service should have its own documented responsibility and API contract.
+
+### 5\. Rendering and application runtime
+
+![AI Finance/Expenses Management Appdesign by Mansoor Gull ⚚ on Dribbble](https://images.openai.com/static-rsc-4/vAkt0HrAyFs4XciTUET6_DlTRr_H99YP4WjEGRPCgFkE729AQNN1c7c0qYLpuFV8kGFJX_fcCrjOXQdWCA7nGj5ibVi968V-JDvs3JhzB6DQyMLx_tJ0bovQ6ILSEnbjg2A6bLmxwaq8mFJldreAe-xaaq55G2iviwyr5KAO0LGBC7QccWu8iYpMmkUza_Z7?purpose=fullsize)
+
+UNIFIED7 should own its application design and rendering layer.
+
+The frontend should work across:
+
+* Desktop browsers.
+
+* Mobile browsers.
+
+* Supported mobile application environments.
+
+It should provide:
+
+* Consistent navigation.
+
+* Account dashboards.
+
+* Wallet screens.
+
+* Asset screens.
+
+* Trading forms.
+
+* Exchange confirmations.
+
+* Banking interfaces.
+
+* Administrative controls.
+
+* Transaction histories.
+
+* Error and recovery messages.
+
+The frontend must display data supplied by authoritative backend services.
+
+It must not calculate a fake total simply to fill a dashboard.
+
+### 5.1 Backend authority
+
+The backend should control:
+
+* Account balances.
+
+* Ledger postings.
+
+* Trade execution.
+
+* Withdrawal authorization.
+
+* Provider credentials.
+
+* Transaction state.
+
+* Financial reconciliation.
+
+The browser should never be treated as the authoritative financial ledger.
+
+### 6\. Compute and background processing
+
+UNIFIED7 needs processing capacity for work that continues independently of the user's browser.
+
+Background workers should manage:
+
+* Wallet synchronization.
+
+* Token discovery.
+
+* Price updates.
+
+* Transaction status polling.
+
+* Provider webhooks.
+
+* Account reconciliation.
+
+* Notifications.
+
+* Backup checks.
+
+* Scheduled reporting.
+
+Workers must use persistent job queues.
+
+A job must not disappear simply because a service restarts.
+
+### 6.1 Queue requirements
+
+Each job should have:
+
+* Job identifier.
+
+* Job type.
+
+* Source.
+
+* Creation time.
+
+* Attempt count.
+
+* Next execution time.
+
+* Idempotency key.
+
+* Status.
+
+* Failure reason.
+
+* Completion evidence.
+
+Failed jobs should be retried according to controlled retry policies. Jobs that repeatedly fail should move into a review queue rather than retry forever.
+
+### 7\. Deployment and release engineering
+
+![Consultimate Solutions | Near-Shore Remote Talent Partner](https://images.openai.com/static-rsc-4/7AKPKQcU7mgzan9NrfybQem8Mk-AnRz4kKbJCv1y_Qf3HlTmP0WT45yDzzp8eB0FRHZPMgppaepJSlLGFzj-CE23E0QS_s_ge8zevoG5IcEE1-FLDcmkMCzUiLG6obHO-MmLPT2yifoPCZYQ0vcBOOCeQ9b5__VE31WWTTRgPTELVEcU4tYLRhwpWdE63ScC?purpose=fullsize)
+
+UNIFIED7 should control its deployment process and release procedures.
+
+The release lifecycle should be:
+
+* Source inspection.
+
+* Code review.
+
+* Automated testing.
+
+* Security checks.
+
+* Build.
+
+* Artifact creation.
+
+* Deployment authorization.
+
+* Production deployment.
+
+* Health verification.
+
+* Financial workflow testing.
+
+* Release confirmation.
+
+### 7.1 Rollback
+
+A known-good application release should be available for rollback.
+
+Rollback must not destroy or reverse financial data.
+
+Database changes require their own compatibility and recovery strategy.
+
+### 7.2 Deployment truth
+
+These are different states:
+
+* Code committed.
+
+* Pull request merged.
+
+* Build successful.
+
+* Deployment triggered.
+
+* Deployment completed.
+
+* Service healthy.
+
+* Financial workflows verified.
+
+Only the last stages establish actual production readiness.
+
+### 8\. Monitoring, backup and disaster recovery
+
+The system should monitor:
+
+* Database health.
+
+* Ledger write failures.
+
+* Queue backlog.
+
+* Worker availability.
+
+* RPC connectivity.
+
+* Wallet sync progress.
+
+* Price freshness.
+
+* Provider availability.
+
+* Webhook processing.
+
+* Deployment health.
+
+* Backup completion.
+
+A backup must be tested through an actual restoration procedure.
+
+A backup file existing is not sufficient proof that recovery works.
+
+### VOLUME 2
+
+### ACCOUNTS, WALLETS & DIGITAL ASSETS
+
+![Digital Banking | Connect Financial](https://images.openai.com/static-rsc-4/wK8oVPnW3AreDJMIvXB7JlhHDRdLdDWKlui7Eof2B_KF8jEC1sjkaY3-HVL8qxwws__maAzFJ3dMjxJ3_akQ9a3h8B24i3VOGdEejvbBc6QFGQVy3swJmF_HfPw_rd0ap-UOyZhuMUO0zGbLrftnNuDqQQaOSR0EzUSLd6JRvxQ900NpfaZoGqJDGBiaK3CJ?purpose=fullsize)
+
+### 9\. Universal account system
+
+The universal account system is the foundation of your financial application.
+
+It should allow you to hold and manage multiple currencies within one UNIFIED7 environment.
+
+The system should support separate fiat and digital asset accounts.
+
+### 10\. Multi-currency financial accounts
+
+### 10.1 Fiat currencies
+
+Initial target currencies include:
+
+| Currency                   | Description                                  |
+| -------------------------- | -------------------------------------------- |
+| CAD                        | Canadian dollars                             |
+| USD                        | US dollars                                   |
+| EUR                        | Euros                                        |
+| GBP                        | British pounds                               |
+| CHF                        | Swiss francs                                 |
+| AUD                        | Australian dollars                           |
+| JPY                        | Japanese yen                                 |
+| Other supported currencies | Additional currencies as integrations permit |
+
+The system should be extensible so that adding a supported currency does not require rebuilding the entire account architecture.
+
+### 10.2 Individual account structure
+
+Each account should maintain:
+
+* Account ID.
+
+* Currency.
+
+* Account status.
+
+* Available balance.
+
+* Pending balance.
+
+* Reserved balance.
+
+* Locked balance.
+
+* Transaction history.
+
+* Last reconciliation time.
+
+### 10.3 Separate currency balances
+
+CAD and USD must remain separate accounts.
+
+For example, a hypothetical account screen might display:
+
+UNIFIED7 — Accounts
+
+CAD account
+
+### CA$—
+
+Canadian dollars
+
+USD account
+
+### US$—
+
+US dollars
+
+EUR account
+
+### €—
+
+Euros
+
+GBP account
+
+### £—
+
+British pounds
+
+Illustrative screen. Dashes are placeholders, not actual balances.
+
+The overall portfolio may display a combined reporting-currency valuation, but underlying account balances must never be combined without an explicit conversion.
+
+### 10.4 Account functions
+
+Each currency account should support, where configured:
+
+* Receiving funds.
+
+* Holding funds.
+
+* Sending funds.
+
+* Currency conversions.
+
+* Crypto sale proceeds.
+
+* Internal transfers.
+
+* Statements.
+
+* Transaction history.
+
+* Balance reconciliation.
+
+* Account activity notifications.
+
+### 11\. Internal digital currency
+
+UNIFIED7 should have a dedicated digital-currency account model.
+
+This is distinct from fiat accounts and external blockchain wallets.
+
+It should provide:
+
+* Digital asset balances.
+
+* Internal account records.
+
+* Internal transfers.
+
+* Supported digital currency conversions.
+
+* Asset transaction histories.
+
+* Available and reserved balances.
+
+* Reconciliation against actual backing or custody.
+
+If UNIFIED7 introduces its own digital currency, it must define its denomination, issuance controls, supply limits, redemption model, reserve arrangements if applicable, transfer rules and accounting treatment.
+
+An internal ledger entry does not automatically create an externally redeemable asset.
+
+### 12\. Wallet registry and authorization
+
+![Talisman Wallet | Talisman](https://images.openai.com/static-rsc-4/pKCSFrC5YtrbsHMnrM90SiAsT7t0etnnMbvp-_oAexFEI31LclvcO1YHOENmS9eLU2jXtSulwzeabPN-GmXQDuZ8Qz_9thDDRxpTnPdb9fBesgrbBNDUiazft8LjXq9g1NDbb7ptRAFUqWpFJK51rGjfXdomMVhtWeElXjxYvyZgTGSa2ciT3La7gdiQOMnb?purpose=fullsize)
+
+The wallet registry should maintain your connected and registered addresses.
+
+It should support multiple addresses across supported networks.
+
+### 12.1 Wallet classifications
+
+* Watch-only wallet.
+
+* Authorized signing wallet.
+
+* Custodial account.
+
+* External provider account.
+
+* Imported address awaiting verification.
+
+### 12.2 Wallet information
+
+Each record should contain:
+
+* Public address.
+
+* Network.
+
+* Wallet type.
+
+* Registration source.
+
+* Authorization status.
+
+* Supported asset types.
+
+* Last synchronization.
+
+* Connection health.
+
+* Transaction history.
+
+### 12.3 Authorization separation
+
+A public wallet address can be monitored without proving ownership.
+
+A watch-only wallet cannot authorize a transfer.
+
+An authorized signing connection must be separately configured and protected.
+
+Private keys and seed phrases must not be exposed through ordinary application screens or logs.
+
+### 13\. Blockchain network engine
+
+The network engine should support configured networks such as:
+
+* Bitcoin.
+
+* Ethereum.
+
+* Polygon.
+
+* Arbitrum.
+
+* Optimism.
+
+* Base.
+
+* Solana.
+
+* Other supported EVM and non-EVM networks.
+
+![Layer3 Launches to Unify Liquidity Across Chains Amid Growing Demand](https://images.openai.com/static-rsc-4/7JXecyI_ahxm4Pl7IUWMwBUajouwYQfvvgFb6JVvZcbvGWu9Lo90a1TtXM_bP5Ho456H9DPf15VEJ3984G7KebqPS9BRzScuiVqV1_7rGh_-o_26Q20gaW2Y9JR1AwuHt--UF7wwiVAztgEny5DI8yTNc9YB9642SMxd6VF2ArHDtk1RSzv04J3fofkazf9U?purpose=fullsize)
+
+### 13.1 Network functions
+
+Each supported network adapter should provide:
+
+* Network identification.
+
+* RPC connectivity.
+
+* Native balance retrieval.
+
+* Token balance retrieval.
+
+* Transaction lookup.
+
+* Confirmation tracking.
+
+* Fee estimation where supported.
+
+* Network status.
+
+* Error reporting.
+
+* Endpoint failover.
+
+### 13.2 Network health
+
+The application should show:
+
+* Connected or disconnected status.
+
+* Last successful request.
+
+* RPC response time.
+
+* Last known block or slot.
+
+* Sync progress.
+
+* Data freshness.
+
+* Provider errors.
+
+One working RPC endpoint does not prove that all registered addresses and tokens have been synchronized.
+
+### 14\. Token discovery and asset aggregation
+
+The asset engine should discover and aggregate supported assets across all registered addresses.
+
+The process:
+
+* Identify registered addresses.
+
+* Identify the relevant network.
+
+* Retrieve native balances.
+
+* Retrieve supported token balances.
+
+* Identify token contracts.
+
+* Validate token decimals.
+
+* Retrieve metadata.
+
+* Identify duplicates.
+
+* Retrieve market prices.
+
+* Calculate valuations.
+
+* Combine asset holdings.
+
+* Display the result in your portfolio.
+
+### 14.1 Duplicate prevention
+
+The same asset must not be counted twice because it was retrieved from multiple sources.
+
+The canonical asset identity should include network and token contract or native asset identifier.
+
+### 14.2 Unsupported and suspicious tokens
+
+The application should identify:
+
+* Unverified token contracts.
+
+* Missing metadata.
+
+* Suspicious token names.
+
+* Spam airdrops.
+
+* Unsupported token standards.
+
+* Tokens without reliable prices.
+
+These should be clearly marked instead of silently included as valuable assets.
+
+### 15\. Live pricing and valuation
+
+The price engine should provide:
+
+* Asset identifier.
+
+* Trading pair.
+
+* Price.
+
+* Quote currency.
+
+* Price source.
+
+* Timestamp.
+
+* Freshness.
+
+* Validation status.
+
+### 15.1 Valuation
+
+The estimated value of a holding is:
+
+\\text{Estimated Value} =
+\\text{Verified Quantity} \\times \\text{Validated Price}
+
+Where reporting currency differs from the market quote currency, the application should use an appropriately timestamped FX rate.
+
+### 15.2 Price failures
+
+If a price source is unavailable:
+
+* Retain the verified asset quantity.
+
+* Mark the price as unavailable or stale.
+
+* Show the last valid observation if useful.
+
+* Identify its timestamp.
+
+* Avoid inventing a current value.
+
+### 16\. Portfolio and wealth management
+
+![FinSight — Investment Dashboard & Portfolio Management UI Design by Trakshym LLP on Dribbble](https://images.openai.com/static-rsc-4/5-SDeQG0VWDF1A2-WU8prTMbMLx61XSgu9EgeGc1GfLo4--ufkJPXng7hNNIOac-O-0x5G-TJER6fkJWpcqHlL-EN8HREmO73rvp2fR-_R-Bvnc2VEQEfGHcPPbl5swqxxWoM_fu_pbsMfl6ZpKPPc9Bkty2-B3DOSZ2qGVhcaQ6v34PvoKUQDH0Sy2PNqK1?purpose=fullsize)
+
+The portfolio should consolidate:
+
+* CAD.
+
+* USD.
+
+* Other fiat currencies.
+
+* Supported stablecoins.
+
+* Cryptocurrency.
+
+* Internal digital-currency balances.
+
+* Other supported financial assets.
+
+It should provide:
+
+* Total estimated portfolio value.
+
+* Asset allocation.
+
+* Currency exposure.
+
+* Historical balances.
+
+* Realized gains and losses.
+
+* Unrealized gains and losses.
+
+* Transaction history.
+
+* Individual wallet values.
+
+* Account-level detail.
+
+The app must distinguish actual account balances from estimated portfolio valuations.
+
+### VOLUME 3
+
+### TRADING, EXCHANGE & FINANCIAL ENGINE
+
+![Global Markets: Electronic & Over-the-Counter Crypto Trading | Galaxy](https://images.openai.com/static-rsc-4/FGmGtpD15QwfGIb55Iib6Tsj6K56xUoio9TMmCKRQGRtFnvJgfPQNMFy3EkHT5beu0nTYCBBltkbcvJVCXDsy7jVqZ7lUixqKuokMa0RtV-i_S8QwK9D83_N0ZKdz3hboF0b6prOsjtpdo8BiL-cUzX6vu7iIDK-yC9FA2ZSqlNIwK6bBqtWQDkjMjZei5Re?purpose=fullsize)
+
+### 17\. Unified trading interface
+
+The trading interface should be proprietary UNIFIED7 software.
+
+Its objective is to make supported trading and conversion activity available through one integrated environment.
+
+The interface should support:
+
+* Buy.
+
+* Sell.
+
+* Swap.
+
+* Crypto-to-fiat conversion.
+
+* Fiat-to-crypto conversion.
+
+* Fiat foreign exchange.
+
+* Order review.
+
+* Quote comparison.
+
+* Execution tracking.
+
+* Receipts.
+
+* Reconciliation.
+
+The actual execution of market trades may rely on authorized liquidity or exchange counterparties, but the UNIFIED7 interface, orchestration, account integration and accounting should remain under your control.
+
+### 18\. Buying cryptocurrency
+
+### 18.1 Start-to-finish buying example
+
+Suppose you want to purchase a supported cryptocurrency using CAD.
+
+* Open the UNIFIED7 Trade section.
+
+* Select Buy.
+
+* Select the cryptocurrency.
+
+* Choose the CAD account.
+
+* Enter the amount.
+
+* Request a live executable quote.
+
+* Review the exchange rate.
+
+* Review fees.
+
+* Review estimated asset quantity.
+
+* Check available funds.
+
+* Authorize the order.
+
+* Submit through the configured execution connection.
+
+* Track the provider order.
+
+* Verify the execution.
+
+* Reconcile the asset received.
+
+* Update the relevant account and portfolio records.
+
+The app should not mark an order complete simply because the user pressed Confirm.
+
+### 19\. Selling cryptocurrency
+
+### 19.1 Selling into CAD
+
+The user selects an asset, quantity and source wallet or account.
+
+UNIFIED7 obtains an executable quote, displays fees and expected proceeds, and requests authorization.
+
+Once the trade executes, the system records the execution and updates the appropriate records.
+
+### 19.2 Selling into USD
+
+The same process should support USD as the destination.
+
+The application must preserve the destination currency rather than automatically crediting the proceeds into a different currency account.
+
+### 19.3 Sale status
+
+The following states should be distinguishable:
+
+* Quote created.
+
+* Awaiting authorization.
+
+* Submitted.
+
+* Accepted.
+
+* Partially filled.
+
+* Filled.
+
+* Awaiting settlement.
+
+* Settled.
+
+* Failed.
+
+* Cancelled.
+
+* Reversed.
+
+### 20\. Crypto-to-crypto exchanges
+
+Examples of supported exchange workflows:
+
+* ETH to USDC.
+
+* BTC to ETH.
+
+* USDC to another supported stablecoin.
+
+* One supported token to another.
+
+Before authorization, show:
+
+* Source asset.
+
+* Destination asset.
+
+* Source quantity.
+
+* Expected destination quantity.
+
+* Exchange rate.
+
+* Network fees.
+
+* Provider fees.
+
+* Slippage tolerance.
+
+* Quote expiry.
+
+* Execution route.
+
+For cross-chain exchanges, each leg must have its own transaction state and confirmation evidence.
+
+### 21\. Crypto-to-fiat conversion
+
+![Introducing Offramp — enable crypto-to-fiat conversions in your app | Coinbase](https://images.openai.com/static-rsc-4/nMaOOb1b_WRlCHcnY6WhcZxbhNCsL8-CqISjbAA9N9J_80QXQQudcHNp9RoDeJPolpc0g7h3HsKjd6Q8zFhfyNkXfY5N78d5pSYNOwtYOdAlDFt7UMpcUYrlX_kF6c1UevThnDsIfbggyIbe295Pt5eHLQ86QnHsIaYHC2WGul6tQus-H0WpsyLRt6JBRW-m?purpose=fullsize)
+
+This is a core function of UNIFIED7.
+
+### 21.1 Example: ETH to CAD
+
+* Select ETH.
+
+* Select Sell.
+
+* Enter the amount.
+
+* Select CAD as destination.
+
+* Retrieve an executable quote.
+
+* Review fees.
+
+* Review expected proceeds.
+
+* Confirm the transaction.
+
+* Execute through the authorized connection.
+
+* Verify execution.
+
+* Record the resulting sale.
+
+* Credit the CAD account according to settlement rules.
+
+* Show the transaction in history.
+
+### 21.2 Example: BTC to USD
+
+The same workflow applies, with USD as the destination account.
+
+### 21.3 Accounting rule
+
+The application must never represent estimated proceeds as settled cash.
+
+Pending, executed and settled funds must remain distinguishable.
+
+### 22\. Foreign exchange engine
+
+The FX engine should provide conversions between supported fiat currencies.
+
+Examples:
+
+* CAD to USD.
+
+* USD to CAD.
+
+* EUR to USD.
+
+* GBP to CAD.
+
+* AUD to USD.
+
+Each conversion should show:
+
+* Original amount.
+
+* Source currency.
+
+* Destination currency.
+
+* Rate.
+
+* Spread.
+
+* Fees.
+
+* Quote timestamp.
+
+* Expiration.
+
+* Final destination amount.
+
+A completed conversion should create linked postings in both currency accounts.
+
+### 23\. Liquidity and transaction routing
+
+The trading engine should select supported execution routes based on:
+
+* Executable price.
+
+* Available liquidity.
+
+* Fees.
+
+* Slippage.
+
+* Trading-pair support.
+
+* Network compatibility.
+
+* Provider health.
+
+* Minimum order size.
+
+* Quote expiration.
+
+The system should not promise a guaranteed price merely because an indicative market price is available.
+
+### 24\. Financial ledger and accounting
+
+![Top 10 Ways AI Is Transforming Treasury Operations | Nilus](https://images.openai.com/static-rsc-4/qinq7NlPXVWkr5kVcj58MRKJyoeogQde3o1Vp4mfWxgc-M4YfWBmmLgzP_xFtu15-OA-q8Kzr68hKtY6boMQBszcA28piRxl3jve39q7ettzdG2xUQkGmQw0_5cXtDoGYNGyJ8kQpf5XecTy-EEg_epMf0gzxkCIul_YM1iIk5NkYqNY15VdcoY6qKOUWAUT?purpose=fullsize)
+
+The ledger is the authoritative record of internal account postings.
+
+### 24.1 Double-entry accounting
+
+Every financial movement should produce corresponding debit and credit entries under a defined accounting model.
+
+For example, an internal transfer from one account to another should not create or destroy value.
+
+### 24.2 Exact arithmetic
+
+Use integer minor units where suitable or exact decimal arithmetic for assets with different precision.
+
+Avoid binary floating-point balances for financial calculations.
+
+### 24.3 Transaction controls
+
+Every posting should have:
+
+* Transaction identifier.
+
+* Account identifier.
+
+* Currency or asset identifier.
+
+* Amount.
+
+* Debit or credit direction.
+
+* Timestamp.
+
+* Status.
+
+* Reference.
+
+* Idempotency key.
+
+* Audit reference.
+
+### 24.4 Reversals
+
+Posted transactions must not simply disappear.
+
+Corrections should use linked reversals or adjustments, with the reason and authorization recorded.
+
+### 24.5 Available and pending balances
+
+| Balance   | Definition                                   |
+| --------- | -------------------------------------------- |
+| Available | Funds available for permitted use            |
+| Pending   | Funds awaiting completion                    |
+| Reserved  | Funds committed to an order                  |
+| Locked    | Funds unavailable under a restriction        |
+| Settled   | Funds confirmed under the applicable process |
+
+### 25\. Fees, limits and execution protection
+
+The application should provide:
+
+* Fee transparency.
+
+* Maximum order amounts.
+
+* Minimum order amounts.
+
+* Slippage limits.
+
+* Quote expiration.
+
+* Daily withdrawal limits.
+
+* Destination verification.
+
+* Duplicate order protection.
+
+* Explicit authorization.
+
+The user must be able to review the exact amount, source, destination, network and fees before a high-impact operation is authorized.
+
+### VOLUME 4
+
+### BANKING, CASH-OUT & AUTOMATION
+
+![Finn Wallet- Fintech App by inioluwa grace on Dribbble](https://images.openai.com/static-rsc-4/9Y8A2Wk80CtL_yVuUFy3NsTnhjPanxKc1aSc7Wdkyx-WC2FauaOlsuZnlEC_Jfc9MOrW6k6f8pH6GII5gybTGUYQEmNTzyt5SRxbSeo9I6_xv0IfyJOnBY59t_QJAjGVs_teU379ZKfS3IUuLqsqIv4mEpakWP1Y8cnU8OU70-7lGzWViExa7j6OoUGmyVoL?purpose=fullsize)
+
+### 26\. Banking control center
+
+UNIFIED7 should provide a unified interface for your own verified bank destinations.
+
+It should support the management of:
+
+* Canadian bank accounts.
+
+* US bank accounts.
+
+* Other supported international accounts.
+
+Each destination should have:
+
+* Internal destination ID.
+
+* Institution information.
+
+* Currency.
+
+* Routing details.
+
+* Verification status.
+
+* Supported payment methods.
+
+* Transfer limits.
+
+* Last verification date.
+
+Sensitive banking details must be protected.
+
+### 27\. Canadian payment routes
+
+The application should support available routes such as:
+
+* Interac e-Transfer.
+
+* Supported electronic funds transfers.
+
+* Supported direct bank transfers.
+
+* Other available Canadian banking services.
+
+### 27.1 Interac e-Transfer
+
+Where an authorized bank or provider connection supports it, the workflow should:
+
+* Select the CAD account.
+
+* Select a verified recipient or destination.
+
+* Enter the amount.
+
+* Display fees and limits.
+
+* Confirm recipient details.
+
+* Authorize the payment.
+
+* Submit through the supported provider.
+
+* Record the reference.
+
+* Track the transfer.
+
+* Reconcile the final status.
+
+### 27.2 Direct banking
+
+Supported direct banking routes should use the same controlled process, with appropriate provider references and settlement confirmation.
+
+### 28\. US and international banking
+
+Potential US transfer methods include:
+
+* ACH.
+
+* Domestic wire transfers.
+
+Potential international methods include supported cross-border bank transfer providers.
+
+Availability depends on the actual bank, provider, destination, currency and account eligibility.
+
+### 28.1 Currency compatibility
+
+The system must check:
+
+* Source account currency.
+
+* Destination currency.
+
+* Supported payment rail.
+
+* Conversion requirements.
+
+* Fees.
+
+* Transfer limits.
+
+* Estimated timing.
+
+It must not silently convert money without displaying the rate and charges.
+
+### 29\. Cash-out and withdrawals
+
+![Browse thousands of Withdraw Funds images for design inspiration | Dribbble](https://images.openai.com/static-rsc-4/LFnTLtLazv0lpocF-RAJ2JXfbAyIAR7y3JFZT7u4FKPGN7qhSrktwKNLcTeva3IByCJIaa9QTrpreNr8nnswch2LF2bEugrAV0xVDKiE5eVroaLNH3c9P_h45vRAzBV27aTH_awr1u3wYS4cUVyOZvbQFuSmTN09xqHx96ks5P_tUp-iEF1apYOKnrujTCF2?purpose=fullsize)
+
+### 29.1 Start-to-finish example
+
+You sell cryptocurrency and withdraw the proceeds into your own bank account.
+
+Step 1 — Sell
+
+Select the cryptocurrency and enter the amount.
+
+Step 2 — Convert
+
+Select CAD or USD as the destination account.
+
+Step 3 — Execute
+
+Review the executable quote, fees and destination currency. Authorize the sale.
+
+Step 4 — Reconcile
+
+Verify the trade execution and credit the appropriate account according to settlement rules.
+
+Step 5 — Select bank
+
+Choose one of your verified bank destinations.
+
+Step 6 — Prepare withdrawal
+
+Enter the withdrawal amount and review the currency, fees, destination and timing.
+
+Step 7 — Authorize
+
+Confirm the withdrawal explicitly.
+
+Step 8 — Submit
+
+The configured provider or bank rail receives the instruction.
+
+Step 9 — Track
+
+UNIFIED7 receives provider updates or checks the transfer status.
+
+Step 10 — Confirm
+
+The application records the final status and reconciles the transaction against the relevant evidence.
+
+### 29.2 Truthful transfer statuses
+
+A transfer should distinguish:
+
+* Draft.
+
+* Awaiting authorization.
+
+* Submitted.
+
+* Accepted.
+
+* Processing.
+
+* Completed according to provider.
+
+* Settled.
+
+* Failed.
+
+* Reversed.
+
+Provider submission is not the same as proof that the receiving bank credited the funds.
+
+### 30\. Provider adapter framework
+
+UNIFIED7 should own the adapter architecture used to communicate with external providers.
+
+Each adapter should provide:
+
+* Authentication.
+
+* Capability discovery.
+
+* Quote requests.
+
+* Transaction submission.
+
+* Status checks.
+
+* Webhook validation.
+
+* Error normalization.
+
+* Reconciliation.
+
+* Health monitoring.
+
+Potential integrations include supported banking, exchange, liquidity, blockchain, pricing and notification services.
+
+### 30.1 Existing credentials
+
+Credentials should be obtained from the existing Secrets Manager.
+
+The objective is to configure and wire existing credentials to their intended consumers, not replace them unnecessarily.
+
+A secret appearing in an inventory is not proof that the corresponding provider is connected.
+
+Each integration needs an actual safe connectivity test.
+
+### 31\. Webhooks and event processing
+
+Webhook handling should:
+
+* Receive the event.
+
+* Verify the signature.
+
+* Check the timestamp.
+
+* Apply replay protection.
+
+* Persist event metadata.
+
+* Deduplicate the event.
+
+* Process it through a persistent queue.
+
+* Update the transaction state.
+
+* Reconcile against provider status.
+
+The system must handle delayed and out-of-order events.
+
+### 32\. Background automation
+
+![Digital workflow dashboard on computer screen with analytics and metrics](https://images.openai.com/static-rsc-4/POLY9R4cIppElV_JGGX2WHmNa_5U94E6jOTLE1vC139mvgKe7l69WFFsc-7rVuu-fdIP3B9a59F9LYhqGCGIsY0y9QJdI7dzFVu4J3CGx6b7kGWSS3j9d00xWfF8MjHLZdwdwUxff4hnKRKDkWueAvpAXlljgBVp-faJeERB85u2WyV4SZfnQvqPT7bizPcf?purpose=fullsize)
+
+Background processing should keep the application updated without requiring the browser to remain open.
+
+### 32.1 Wallet synchronization
+
+Automatically retrieve balances and token observations for registered supported addresses.
+
+### 32.2 Price updates
+
+Retrieve market prices, validate them and identify stale data.
+
+### 32.3 Transaction tracking
+
+Monitor provider transactions, trades, transfers and withdrawals.
+
+### 32.4 Reconciliation
+
+Compare:
+
+* Internal ledger.
+
+* Wallet observations.
+
+* Provider records.
+
+* Banking evidence.
+
+* Exchange execution records.
+
+### 32.5 Persistent queues
+
+Every job should survive a restart.
+
+Retryable failures should use controlled backoff.
+
+Repeatedly failing tasks should be placed in a review queue.
+
+### 33\. Notifications and statements
+
+UNIFIED7 should notify you about:
+
+* Incoming deposits.
+
+* Completed trades.
+
+* Failed orders.
+
+* Crypto sales.
+
+* Currency conversions.
+
+* Withdrawals.
+
+* Bank transfer updates.
+
+* Provider outages.
+
+* Price-feed interruptions.
+
+* Wallet synchronization failures.
+
+* Security events.
+
+* Ledger inconsistencies.
+
+* Backup failures.
+
+Notifications must reflect actual verified statuses.
+
+The system should also provide downloadable:
+
+* Account statements.
+
+* Trade receipts.
+
+* Conversion receipts.
+
+* Withdrawal receipts.
+
+* Portfolio reports.
+
+* Transaction histories.
+
+* Reconciliation reports.
+
+### VOLUME 5
+
+### SECURITY, PRIVACY & PRODUCTION OPERATIONS
+
+![CyberArk PAM EU Alternative 2026: Privileged Session Recordings, Admin Credentials, and CLOUD Act Exposure Under US Jurisdiction — sota.io Blog](https://images.openai.com/static-rsc-4/6f8Z9QHA-Iv5QLzXyPhfI3lTaR-_c-VYrIHBNb4ibgGHGo4fxrqg_fmIs4RhIEhZSFkHizrMqm8qwK4RgCPCeyIO1lFhiknOHC12c_2lRvCkJdLVm9Z0H624M2EbTNDRejpKdZQ-Jl5HDDzTjXKTSEREGeXkDrlZPxJUuIM1NuM9jPRi1Babrj3rpH8mP7iB?purpose=fullsize)
+
+### 34\. Principal control and authentication
+
+UNIFIED7 should be accessible and controlled by you.
+
+Security should include:
+
+* Strong authentication.
+
+* Multi-factor authentication.
+
+* Secure session management.
+
+* Protected administrative access.
+
+* Server-side authorization.
+
+* Login rate limiting.
+
+* Access logs.
+
+* Recovery controls.
+
+A sensitive operation must be checked on the backend, not merely hidden from the interface.
+
+### 34.1 High-impact operations
+
+Explicit authorization should be required for:
+
+* Cryptocurrency trades.
+
+* Large conversions.
+
+* Bank withdrawals.
+
+* Wallet signing.
+
+* Destination changes.
+
+* Credential configuration changes.
+
+* Administrative overrides.
+
+* Database recovery.
+
+### 35\. Secrets Manager
+
+![Akeyless vs. Hashicorp Vault: Secrets Management at Scale and Why Akeyless Costs Less | Akeyless](https://images.openai.com/static-rsc-4/cRH8eRKn1DlSPcLcfOgySMB_1eyEgZgUdX6Fg2zMtZNQX2OtxTJFzncCog-Nboyktg9L155T6DM6oMcyUUgGRuRNN95WlsHRkeUxPeAYNSYVZYiwiVmTHtrPskpKtuUZxEAnsmEJDRngSkyseh3zUo9JlM5n0W6mWney5UQ3lnYFQjy4vl-qbPsH9Rruqlvc?purpose=fullsize)
+
+The Secrets Manager should centrally manage the application's existing provider credentials.
+
+### 35.1 Core requirements
+
+It should support configured credentials for:
+
+* Banking integrations.
+
+* Wise.
+
+* Stripe.
+
+* Blockchain RPC services.
+
+* Price feeds.
+
+* Exchange and liquidity providers.
+
+* Wallet infrastructure.
+
+* Webhook signing.
+
+* Email services.
+
+* Cloud services.
+
+### 35.2 Secret inventory
+
+Each entry should identify:
+
+* Secret name.
+
+* Provider.
+
+* Intended consumer.
+
+* Environment.
+
+* Loaded status.
+
+* Validation status.
+
+* Last validation.
+
+* Rotation policy.
+
+* Error state.
+
+### 35.3 Secret loading
+
+The application must distinguish:
+
+* Secret is defined.
+
+* Secret is retrievable.
+
+* Secret is loaded into the runtime.
+
+* Consumer receives it.
+
+* Provider authentication succeeds.
+
+* Actual integration works.
+
+These are separate verification stages.
+
+### 35.4 Security
+
+Secret values must not appear in:
+
+* Browser responses.
+
+* Frontend bundles.
+
+* Logs.
+
+* Reports.
+
+* Ordinary administrative APIs.
+
+The Secrets Manager should provide secure access to services without exposing the credentials to the user interface.
+
+### 36\. Privacy and data governance
+
+UNIFIED7 should give you control over the data it stores and how that data is used.
+
+Requirements include:
+
+* Data minimization.
+
+* Encryption in transit.
+
+* Encryption at rest.
+
+* Access logging.
+
+* Retention policies.
+
+* Secure export.
+
+* Protected backups.
+
+* Administrative access controls.
+
+* Data classification.
+
+* Secure deletion where retention obligations permit.
+
+Financial records should not be destructively deleted when they are required for accounting integrity or other applicable obligations.
+
+### 37\. Wallet and transaction safety
+
+Before a blockchain transaction is authorized, UNIFIED7 should display:
+
+* Network.
+
+* Asset.
+
+* Quantity.
+
+* Destination.
+
+* Contract or token identity.
+
+* Network fee.
+
+* Estimated total cost.
+
+* Relevant transaction details.
+
+The system should validate the address and network.
+
+A watch-only wallet must never be treated as a signing wallet.
+
+The application should support transaction limits, explicit confirmation and additional review for high-risk operations.
+
+### 38\. Audit and financial evidence
+
+Every important financial operation should be traceable.
+
+For a crypto sale, the audit record should include:
+
+* Source asset.
+
+* Source quantity.
+
+* Source wallet or account.
+
+* Quote.
+
+* Quote timestamp.
+
+* Exchange rate.
+
+* Fees.
+
+* Authorization.
+
+* Provider.
+
+* Provider order ID.
+
+* Execution result.
+
+* Destination currency.
+
+* Ledger entries.
+
+* Settlement evidence.
+
+* Final reconciliation.
+
+### 38.1 Evidence categories
+
+UNIFIED7 must distinguish:
+
+| Evidence                 | What it establishes                              |
+| ------------------------ | ------------------------------------------------ |
+| Internal ledger posting  | Internal accounting record                       |
+| Provider submission      | Instruction sent to provider                     |
+| Provider acceptance      | Provider acknowledged instruction                |
+| Execution confirmation   | Trade or order executed                          |
+| Blockchain observation   | On-chain event observed                          |
+| Blockchain confirmation  | Network confirmation criteria met                |
+| Bank settlement evidence | External banking process completed               |
+| Receiving bank evidence  | Receiving account credit independently supported |
+
+This protects the integrity of your financial records.
+
+### 39\. Complete start-to-finish workflows
+
+### Scenario A — Receive cryptocurrency
+
+* A supported asset arrives at a registered wallet.
+
+* A synchronization worker detects the transaction.
+
+* The network adapter identifies the chain and asset.
+
+* The application checks transaction confirmation.
+
+* The token engine retrieves the balance.
+
+* The pricing engine retrieves a valid price.
+
+* The portfolio engine calculates the estimated value.
+
+* The wallet screen updates.
+
+* The asset appears in the consolidated portfolio.
+
+* The activity is recorded for reporting.
+
+If the asset is unsupported or has no trustworthy price, the app should display that condition clearly.
+
+### Scenario B — Sell cryptocurrency into CAD
+
+* Open Trade.
+
+* Select Sell.
+
+* Choose the asset.
+
+* Enter the quantity.
+
+* Select CAD.
+
+* Request an executable quote.
+
+* Review the exchange rate and fees.
+
+* Authorize the trade.
+
+* Submit the order.
+
+* Track the execution.
+
+* Verify the final amount.
+
+* Record the ledger postings.
+
+* Credit the CAD account according to settlement rules.
+
+* Update the portfolio.
+
+* Generate a receipt.
+
+* Preserve the transaction evidence.
+
+### Scenario C — Convert CAD into USD
+
+* Open Convert.
+
+* Select CAD as source.
+
+* Select USD as destination.
+
+* Enter the amount.
+
+* Retrieve a current quote.
+
+* Review rate and fees.
+
+* Authorize.
+
+* Execute.
+
+* Debit CAD.
+
+* Credit USD.
+
+* Record the FX transaction.
+
+* Update both account balances.
+
+### Scenario D — Withdraw to a Canadian bank
+
+* Open Banking.
+
+* Select Cash Out.
+
+* Choose CAD.
+
+* Select a verified bank destination.
+
+* Enter the amount.
+
+* Review transfer route and fees.
+
+* Authorize.
+
+* Submit through the supported rail.
+
+* Track provider status.
+
+* Receive settlement evidence.
+
+* Reconcile the ledger.
+
+* Generate a receipt.
+
+### Scenario E — Provider outage
+
+* A provider request times out.
+
+* The transaction is placed in an uncertain state.
+
+* The system checks the provider reference and idempotency key.
+
+* It checks provider status before attempting a retry.
+
+* It avoids duplicate submission.
+
+* It records the failure or delayed status.
+
+* It alerts you if action is required.
+
+### Scenario F — Database recovery
+
+* The system detects a database integrity issue.
+
+* Financial writes stop safely.
+
+* The original database is preserved.
+
+* An alert is generated.
+
+* A verified backup is identified.
+
+* The recovery is performed in a controlled process.
+
+* Restored balances are reconciled.
+
+* Missing or mismatched records are investigated.
+
+* Financial services resume only after verification.
+
+### 40\. Testing and production readiness
+
+![Test Results Dashboard: One Place for Every CI Run | Gaffer](https://images.openai.com/static-rsc-4/KXKmvWyTDTVK_3CFoeRH1qxFE0jb0PblytnVLieDgOlDeQWRFsLq9makKkqq3Pmr-CLr4pO6oeQ6LK3Snh40SxtLwkld48uPlsFxNbhSypeGH04Yxnc0p6f92ZzFKoeepSId7pxDxnciP4aJ-CurNTdWK3IHPit9VozYkorpcuXqJ4NPhSJlk7yhGOxSi9h7?purpose=fullsize)
+
+Every major feature should be tested before it is declared complete.
+
+### 40.1 Test categories
+
+* Unit tests.
+
+* API contract tests.
+
+* Integration tests.
+
+* Database tests.
+
+* Ledger invariants.
+
+* Provider sandbox tests.
+
+* Blockchain tests.
+
+* Security tests.
+
+* Performance tests.
+
+* Deployment tests.
+
+* Backup restoration tests.
+
+* Recovery tests.
+
+### 40.2 Financial test cases
+
+The test suite should cover:
+
+* Duplicate webhook events.
+
+* Duplicate transaction submissions.
+
+* Partial order fills.
+
+* Expired quotes.
+
+* Stale prices.
+
+* Insufficient balances.
+
+* Currency mismatches.
+
+* Decimal precision.
+
+* Reversals.
+
+* Concurrent withdrawals.
+
+* Provider timeouts.
+
+* Failed bank transfers.
+
+* Blockchain confirmation delays.
+
+* Wallet synchronization errors.
+
+### 40.3 Production acceptance
+
+A feature is production-ready only when:
+
+* It is implemented.
+
+* It passes relevant tests.
+
+* It is integrated with its actual dependencies.
+
+* It is deployed.
+
+* It works in the production environment.
+
+* It preserves financial records.
+
+* Its error handling works.
+
+* Its monitoring is active.
+
+* Its documentation is complete.
+
+* Evidence supports the completion claim.
+
+A pull request being merged is not proof of a working production feature.
+
+### 41\. Operations dashboards and runbooks
+
+The administration area should provide a unified view of the system.
+
+### Infrastructure dashboard
+
+* Application version.
+
+* Deployment status.
+
+* Database health.
+
+* Storage health.
+
+* Network status.
+
+* Worker status.
+
+* Queue backlog.
+
+* Backup status.
+
+### Financial operations dashboard
+
+* Account reconciliation.
+
+* Pending transactions.
+
+* Failed orders.
+
+* Unmatched provider events.
+
+* Withdrawal statuses.
+
+* Wallet sync progress.
+
+* Price freshness.
+
+* Ledger exceptions.
+
+### Provider dashboard
+
+* Provider name.
+
+* Connection status.
+
+* Authentication result.
+
+* Last successful request.
+
+* API latency.
+
+* Rate-limit status.
+
+* Recent errors.
+
+### Runbooks
+
+Document recovery and troubleshooting procedures for:
+
+* Startup failures.
+
+* Database integrity errors.
+
+* Provider outages.
+
+* RPC failures.
+
+* Stale prices.
+
+* Queue backlogs.
+
+* Webhook failures.
+
+* Failed transfers.
+
+* Deployment rollback.
+
+* Security incidents.
+
+### 42\. Production acceptance checklist
+
+The following checklist defines the complete target state.
+
+### Ownership and infrastructure
+
+* UNIFIED7 identity applied consistently.
+
+* Source code and internal architecture documented.
+
+* Data domains and authoritative stores defined.
+
+* Persistent storage verified.
+
+* Networking and internal APIs secured.
+
+* Rendering and backend runtime verified.
+
+* Deployment pipeline tested.
+
+* Rollback documented.
+
+* Backup restoration tested.
+
+### Accounts and assets
+
+* CAD account functionality verified.
+
+* USD account functionality verified.
+
+* Additional supported currency accounts verified.
+
+* Internal digital-currency model defined and tested.
+
+* Existing wallet registrations preserved.
+
+* Registered addresses mapped to networks.
+
+* Token discovery tested.
+
+* Duplicate asset prevention tested.
+
+* Live pricing and freshness verified.
+
+* Portfolio totals reconciled.
+
+### Trading and financial engine
+
+* Buy workflow tested.
+
+* Sell workflow tested.
+
+* Crypto-to-crypto exchange tested.
+
+* Crypto-to-CAD conversion tested.
+
+* Crypto-to-USD conversion tested.
+
+* FX conversion tested.
+
+* Exact arithmetic verified.
+
+* Double-entry postings verified.
+
+* Idempotency verified.
+
+* Partial fills and reversals tested.
+
+### Banking and automation
+
+* Personal bank destinations verified.
+
+* Canadian transfer capabilities confirmed.
+
+* US transfer capabilities confirmed where required.
+
+* International routes confirmed where required.
+
+* Cash-out workflow tested.
+
+* Provider status reconciliation tested.
+
+* Webhook verification tested.
+
+* Persistent queues tested.
+
+* Background synchronization tested.
+
+* Notifications tested.
+
+### Security and production
+
+* Authentication verified.
+
+* MFA verified.
+
+* Server-side authorization verified.
+
+* Secrets Manager inventory reconciled.
+
+* Existing credentials loaded into consumers.
+
+* Provider authentication tested.
+
+* Sensitive information protected.
+
+* Audit history verified.
+
+* Backup and recovery tested.
+
+* Production deployment verified.
+
+* Critical workflows tested in the deployed environment.
+
+This is a specification checklist, not a declaration that these items have been completed.
+
+### 43\. Additional useful capabilities
+
+The following additions strengthen the system and should be considered part of its future capability roadmap.
+
+### 43.1 Financial intelligence
+
+* Portfolio performance analysis.
+
+* Asset allocation.
+
+* Currency exposure.
+
+* Cost-basis tracking.
+
+* Realized and unrealized gains.
+
+* Tax reporting exports.
+
+* Historical statements.
+
+* Fee analysis.
+
+### 43.2 Liquidity intelligence
+
+* Available liquidity by route.
+
+* Quote comparison.
+
+* Slippage monitoring.
+
+* Execution quality analysis.
+
+* Provider availability.
+
+* Trading-pair support.
+
+### 43.3 Operational intelligence
+
+* Automated anomaly detection.
+
+* Stale data alerts.
+
+* Reconciliation discrepancy alerts.
+
+* Provider failure detection.
+
+* Queue recovery.
+
+* Infrastructure capacity monitoring.
+
+### 43.4 Privacy and data portability
+
+* Full financial data export.
+
+* Backup export.
+
+* Account statement archive.
+
+* Wallet registry export.
+
+* Configuration inventory export without secrets.
+
+* Recovery documentation.
+
+### 43.5 Future extensibility
+
+The application should use modular interfaces so that new supported currencies, chains, providers, financial products and internal services can be added without rewriting the core account and ledger systems.
+
+### 44\. Glossary of important terms
+
+| Term                | Meaning                                                                       |
+| ------------------- | ----------------------------------------------------------------------------- |
+| Principal           | You, the owner and authorized controller of the private system                |
+| Fiat currency       | Government-issued currency such as CAD or USD                                 |
+| Digital asset       | A cryptocurrency, token or other supported digital asset                      |
+| Stablecoin          | A digital asset designed to maintain a reference value                        |
+| Wallet              | An address or account used to hold or interact with digital assets            |
+| Watch-only wallet   | A wallet address that can be monitored but cannot authorize spending          |
+| RPC                 | An interface used to communicate with a blockchain network                    |
+| Liquidity           | Availability of assets for trading or exchange                                |
+| Quote               | An offered exchange price and terms                                           |
+| Execution           | Processing a trade or order                                                   |
+| Settlement          | Completion under the applicable financial or payment process                  |
+| Double-entry ledger | Accounting system recording corresponding debits and credits                  |
+| Idempotency         | Protection against duplicate processing of the same operation                 |
+| Reconciliation      | Comparing records from different systems to identify agreement or differences |
+| Webhook             | An event notification sent by an external service                             |
+| Secrets Manager     | Secure storage and controlled delivery of application credentials             |
+| Persistent queue    | A job queue whose contents survive service restarts                           |
+| Production-ready    | Implemented, integrated, tested and verified in the deployed environment      |
+
+### 45\. Important operating boundaries
+
+The following principles apply across all five volumes.
+
+1\. Personal financial control
+
+UNIFIED7 is designed around your own financial accounts, assets and banking destinations.
+
+2\. Proprietary technology
+
+Your application, internal software, interfaces, account model, ledger, orchestration and operating rules should use the UNIFIED7 identity.
+
+3\. Infrastructure control
+
+You control your data, configurations, application architecture, privacy policies and deployment processes. Where external hosting or infrastructure is used, the distinction between control and physical ownership must remain accurate.
+
+4\. External execution
+
+Banks, payment networks, blockchain networks and liquidity providers may still perform external functions. UNIFIED7 should integrate them through its own software and workflows.
+
+5\. Preservation
+
+Existing wallet connections, assets, credentials, account records, financial history and production data must be protected.
+
+6\. No fabricated financial activity
+
+A quote is not a trade. A ledger entry is not proof of external settlement. A provider submission is not proof of receipt.
+
+7\. Authorization
+
+No actual trade, withdrawal, signing operation, key rotation, destructive database change or production data reset should occur without appropriate explicit authorization.
+
+8\. Verification
+
+Every claim of completed functionality must have supporting technical or production evidence.
+
+### FINAL SYSTEM ARCHITECTURE
+
+![Banking on cryptocurrencies | Arthur D. Little](https://images.openai.com/static-rsc-4/EdRmY9ZZoooIp3xaOiBMGNXLIr1TFp8QETnrBfODo8n8rTxo0HFdApIHwT_zxPvXJs9e-y1F4wMVATvUuTXrdFXs-urXyzbQWIAGhWnSBK0hIGxgtp_LFgnRbA7HJbIMz46htFd7_0G6zxm7xWowhBUm5crMiEU8MYEcVqt56GTtSI2KmpPBNbMOfKgtcvVZ?purpose=fullsize)
+
+The entire UNIFIED7 system can be represented through these connected layers:
+
+### UNIFIED7
+
+PRIVATE PRINCIPAL CONTROL CENTER
+
+Accounts
+
+CAD · USD · EUR · GBP · More
+
+Digital assets
+
+Wallets · Tokens · Networks
+
+Trading
+
+Buy · Sell · Swap · Exchange
+
+Banking
+
+Transfers · Cash-out · FX
+
+UNIFIED FINANCIAL ENGINE
+
+Ledger · Accounting · Execution · Settlement tracking · Reconciliation
+
+Storage and data
+
+Databases · Backups · Recovery
+
+Technology
+
+Network · Compute · Rendering · Deployment
+
+Security
+
+Secrets · Privacy · Authorization
+
+Operations
+
+Workers · Monitoring · Audit
+
+YOUR CONTROLLED FINANCIAL AND TECHNOLOGY ENVIRONMENT
+
+### THE FINISHED UNIFIED7 OBJECTIVE
+
+The completed application should allow you to open one private financial control center and manage your entire supported financial environment.
+
+You should be able to:
+
+* Hold CAD, USD and additional supported currencies.
+
+* Maintain separate accounts for each currency.
+
+* Manage your internal digital-currency accounts.
+
+* Connect and monitor your own wallets.
+
+* Discover and aggregate supported tokens across networks.
+
+* See current asset prices and consolidated valuations.
+
+* Buy supported cryptocurrencies.
+
+* Sell cryptocurrency.
+
+* Exchange one digital asset for another.
+
+* Convert crypto proceeds into CAD or USD.
+
+* Hold those proceeds in your own accounts.
+
+* Convert between supported fiat currencies.
+
+* Withdraw available funds to your own verified banks.
+
+* Use supported e-Transfer, direct banking and other available routes.
+
+* Review every transaction and its evidence.
+
+* Control your data, technology, privacy, security and operating policies.
+
+All of these capabilities should work together through one coherent UNIFIED7 application.
+
+### UNIFIED7
+
+One system. One identity. Your financial and technological control.
+
+Complete Master System Blueprint · Version 1.0 · November 28, 2026
+
+Document status: Consolidated specification
+
+This chat document contains the five-volume design specification. It is not a PDF attachment and does not certify that the described features are already operational in production.
+
+End of master blueprint.
+
+You can copy the entire document from the beginning of the preceding message through this ending and preserve it as your master UNIFIED7 specification.

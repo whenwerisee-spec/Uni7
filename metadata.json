@@ -1,0 +1,6 @@
+{
+  "name": "UNIFIED7",
+  "description": "Sovereign Wealth & Unified Finance Hub — multi-currency accounts, double-entry ledger, trading, banking cash-out, and automated metadata folder vault.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
