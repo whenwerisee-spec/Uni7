@@ -145,15 +145,17 @@ export function ingestWebhookEvent(params: {
   rawBody: string;
 }) {
   const db = getDb();
-  const secret = resolveServerSecret('WEBHOOK_SIGNING_SECRET') || 'unified7-local-webhook-secret';
+  const secret = resolveServerSecret('WEBHOOK_SIGNING_SECRET');
   const tsNum = Number(params.timestampHeader);
   const nowSec = Math.floor(Date.now() / 1000);
   const timestampValid = Number.isFinite(tsNum) && Math.abs(nowSec - tsNum) <= 300; // 5-minute replay window
 
-  const expectedSig = crypto.createHmac('sha256', secret).update(`${params.timestampHeader}.${params.rawBody}`).digest('hex');
   const providedClean = params.signatureHeader.replace(/^sha256=/i, '').trim();
   let signatureValid = false;
-  if (providedClean.length === expectedSig.length) {
+  // Fail closed: a missing signing secret must never fall back to a default key.
+  // Require an exact 32-byte SHA-256 HMAC hex signature before decoding.
+  if (secret && /^[a-f0-9]{64}$/i.test(providedClean)) {
+    const expectedSig = crypto.createHmac('sha256', secret).update(`${params.timestampHeader}.${params.rawBody}`).digest('hex');
     signatureValid = crypto.timingSafeEqual(Buffer.from(providedClean, 'hex'), Buffer.from(expectedSig, 'hex'));
   }
 
@@ -168,7 +170,7 @@ export function ingestWebhookEvent(params: {
   const id = `whk-${crypto.randomUUID().slice(0, 10)}`;
   const valid = signatureValid && timestampValid;
   const status = valid ? 'queued' : 'rejected';
-  const errMsg = !signatureValid ? 'Invalid HMAC signature' : !timestampValid ? 'Timestamp outside 5-minute replay window' : null;
+  const errMsg = !secret ? 'Webhook signing secret is not configured' : !signatureValid ? 'Invalid HMAC signature' : !timestampValid ? 'Timestamp outside 5-minute replay window' : null;
 
   db.prepare(`
     INSERT INTO webhook_events (id, provider_id, event_id, event_type, signature_valid, timestamp_valid, payload_json, status, error_message, received_at)
