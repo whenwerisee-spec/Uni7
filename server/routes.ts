@@ -32,6 +32,7 @@ import {
   redeemInternalDigitalCurrency,
 } from './services/analytics.ts';
 import { getAllPrices, refreshLivePrices, resolveRate } from './services/pricing.ts';
+import { importWatchOnlyWalletBackup } from './services/walletBackupImport.ts';
 import {
   checkNetworkHealth,
   classifyAndRegisterToken,
@@ -39,6 +40,7 @@ import {
   lookupTransactionOnChain,
   registerWallet,
   syncWalletAssets,
+  syncEvmTokenBalance,
 } from './services/blockchain.ts';
 import {
   cancelStagedOrder,
@@ -899,6 +901,15 @@ export function buildApiRouter() {
     }
   });
 
+  router.post('/wallets/import-backup', (req: AuthenticatedRequest, res) => {
+    try {
+      const out = importWatchOnlyWalletBackup(req.body, req.principalId!);
+      res.status(200).json(out);
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : 'Wallet backup import failed' });
+    }
+  });
+
   router.post('/wallets/:id/sync', async (req: AuthenticatedRequest, res) => {
     try {
       const out = await syncWalletAssets(String(req.params.id), req.principalId!);
@@ -933,6 +944,18 @@ export function buildApiRouter() {
       res.json(out);
     } catch (err) {
       res.status(400).json({ error: err instanceof Error ? err.message : 'Transaction lookup failed' });
+    }
+  });
+
+  router.post('/assets/sync-token-balance', async (req: AuthenticatedRequest, res) => {
+    try {
+      const out = await syncEvmTokenBalance({
+        ...(req.body as { walletId: string; contractAddress: string; symbol: string; name: string; decimals: number }),
+        actor: req.principalId!,
+      });
+      res.json(out);
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : 'Live token balance sync failed' });
     }
   });
 
